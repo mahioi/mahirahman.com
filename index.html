@@ -520,6 +520,66 @@
             </div>
           </div>
         </div>
+
+        <!-- Project 5: ECE Circuit Solver -->
+        <div class="project-card" id="project-circuit">
+          <div class="project-card-inner">
+            <div class="project-card-front">
+              <div class="project-image-placeholder" style="background:linear-gradient(135deg,#0f1117 0%,#161b27 50%,#1e2535 100%);display:flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 120 80" style="width:80px;opacity:0.7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="0" y1="40" x2="20" y2="40" stroke="#3b82f6" stroke-width="2"/>
+                  <rect x="20" y="28" width="30" height="24" rx="3" stroke="#3b82f6" stroke-width="2"/>
+                  <line x1="50" y1="40" x2="70" y2="40" stroke="#3b82f6" stroke-width="2"/>
+                  <rect x="70" y="28" width="30" height="24" rx="3" stroke="#60a5fa" stroke-width="2"/>
+                  <line x1="100" y1="40" x2="120" y2="40" stroke="#3b82f6" stroke-width="2"/>
+                  <circle cx="35" cy="40" r="3" fill="#3b82f6"/>
+                  <circle cx="85" cy="40" r="3" fill="#60a5fa"/>
+                  <text x="35" y="18" text-anchor="middle" font-family="monospace" font-size="9" fill="#22c55e">V=3.3V</text>
+                  <text x="85" y="18" text-anchor="middle" font-family="monospace" font-size="9" fill="#f59e0b">I=1.6mA</text>
+                </svg>
+              </div>
+              <div class="project-info">
+                <span class="project-tag">Web App</span>
+                <span class="project-tag">ECE Tools</span>
+                <h3>ECE Circuit Solver</h3>
+                <p class="project-date">2025 | ECE 2040 Tool</p>
+                <p class="project-hint">Click to read more</p>
+              </div>
+            </div>
+            <div class="project-card-back">
+              <h3>ECE Circuit Solver</h3>
+              <div class="project-details">
+                <h4>Overview</h4>
+                <p>
+                  An interactive browser-based circuit editor and solver built to support ECE 2040 (Electric Circuits)
+                  coursework at Georgia Tech. The tool lets you drag-and-drop components onto a canvas, wire them
+                  together, and instantly solve for node voltages, branch currents, and power dissipation — no
+                  SPICE installation required.
+                </p>
+                <h4>Features</h4>
+                <p>
+                  Built with vanilla JavaScript on an HTML5 Canvas, the solver implements Modified Nodal Analysis
+                  (MNA) with Gaussian elimination to handle both resistors and independent voltage/current sources.
+                  Pre-loaded examples cover voltage dividers, parallel resistor networks, Thevenin equivalents,
+                  Wheatstone bridges, and superposition circuits. A theory reference panel covers KCL, KVL, nodal
+                  analysis, mesh analysis, and Thevenin/Norton concepts inline.
+                </p>
+                <h4>Technical Highlights</h4>
+                <p>
+                  The MNA engine constructs the G/B/C/D matrix system, solves it using partial-pivot Gaussian
+                  elimination, and back-propagates results to annotate each component on the canvas in real time.
+                  Thevenin equivalent extraction is automated by deactivating sources and injecting a 1 A test
+                  current. Zero external dependencies — the entire app is three files.
+                </p>
+              </div>
+              <div style="margin-top:12px">
+                <a href="circuit-solver/" class="btn btn-primary" style="display:inline-block;padding:8px 18px;background:#2563eb;color:white;border-radius:6px;font-size:0.85rem;font-weight:600;text-decoration:none;">Open Circuit Solver →</a>
+              </div>
+              <p class="project-hint">Click to go back</p>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>

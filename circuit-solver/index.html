@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuit Solver | ECE 2040</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="../" class="nav-logo">MR<span class="accent">.</span></a>
+      <span class="nav-title">Circuit Solver <span class="nav-badge">ECE 2040</span></span>
+      <div class="nav-actions">
+        <button id="btnNew" class="btn-icon" title="New circuit">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button id="btnClear" class="btn-icon" title="Clear all">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        </button>
+        <button id="btnUndo" class="btn-icon" title="Undo (Ctrl+Z)">
+          <svg viewBox="0 0 24 24"><path d="M3 7v6h6M3 13C5 7 11 3 18 5a9 9 0 1 1-9 9"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN LAYOUT -->
+  <div class="app-layout">
+
+    <!-- LEFT PANEL: components + examples -->
+    <aside class="panel panel-left" id="leftPanel">
+      <div class="panel-section">
+        <h3 class="panel-heading">Components</h3>
+        <p class="panel-hint">Drag onto canvas or click to place</p>
+        <div class="component-grid">
+          <div class="comp-card" draggable="true" data-type="resistor" title="Resistor">
+            <svg class="comp-icon" viewBox="0 0 60 24">
+              <line x1="0" y1="12" x2="10" y2="12" stroke="currentColor" stroke-width="2"/>
+              <rect x="10" y="5" width="40" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <line x1="50" y1="12" x2="60" y2="12" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Resistor</span>
+          </div>
+          <div class="comp-card" draggable="true" data-type="vsource" title="Voltage Source">
+            <svg class="comp-icon" viewBox="0 0 24 60">
+              <line x1="12" y1="0" x2="12" y2="14" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="30" r="14" fill="none" stroke="currentColor" stroke-width="2"/>
+              <text x="12" y="26" text-anchor="middle" font-size="8" fill="currentColor">+</text>
+              <text x="12" y="38" text-anchor="middle" font-size="8" fill="currentColor">−</text>
+              <line x1="12" y1="44" x2="12" y2="60" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>V Source</span>
+          </div>
+          <div class="comp-card" draggable="true" data-type="isource" title="Current Source">
+            <svg class="comp-icon" viewBox="0 0 24 60">
+              <line x1="12" y1="0" x2="12" y2="14" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="30" r="14" fill="none" stroke="currentColor" stroke-width="2"/>
+              <line x1="12" y1="22" x2="12" y2="38" stroke="currentColor" stroke-width="2"/>
+              <polygon points="12,20 9,26 15,26" fill="currentColor"/>
+              <line x1="12" y1="44" x2="12" y2="60" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>I Source</span>
+          </div>
+          <div class="comp-card" draggable="true" data-type="wire" title="Wire">
+            <svg class="comp-icon" viewBox="0 0 60 24">
+              <line x1="0" y1="12" x2="60" y2="12" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Wire</span>
+          </div>
+          <div class="comp-card" draggable="true" data-type="ground" title="Ground">
+            <svg class="comp-icon" viewBox="0 0 24 40">
+              <line x1="12" y1="0" x2="12" y2="12" stroke="currentColor" stroke-width="2"/>
+              <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2.5"/>
+              <line x1="5" y1="18" x2="19" y2="18" stroke="currentColor" stroke-width="2"/>
+              <line x1="8" y1="24" x2="16" y2="24" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Ground</span>
+          </div>
+          <div class="comp-card" draggable="true" data-type="node" title="Node / Junction">
+            <svg class="comp-icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" fill="currentColor"/>
+              <line x1="0" y1="12" x2="7" y2="12" stroke="currentColor" stroke-width="2"/>
+              <line x1="17" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="2"/>
+              <line x1="12" y1="0" x2="12" y2="7" stroke="currentColor" stroke-width="2"/>
+              <line x1="12" y1="17" x2="12" y2="24" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Node</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="panel-heading">Examples</h3>
+        <div class="example-list">
+          <button class="example-btn" data-example="series">Series Resistors</button>
+          <button class="example-btn" data-example="parallel">Parallel Resistors</button>
+          <button class="example-btn" data-example="divider">Voltage Divider</button>
+          <button class="example-btn" data-example="current_divider">Current Divider</button>
+          <button class="example-btn" data-example="thevenin">Thevenin/Norton</button>
+          <button class="example-btn" data-example="wheatstone">Wheatstone Bridge</button>
+          <button class="example-btn" data-example="superposition">Superposition</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="panel-heading">Analysis Mode</h3>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="mode" value="dc" checked> DC (Nodal)
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="mode" value="mesh"> DC (Mesh)
+          </label>
+        </div>
+        <button id="btnSolve" class="btn-solve">Solve Circuit</button>
+      </div>
+    </aside>
+
+    <!-- CENTER: canvas -->
+    <main class="canvas-area" id="canvasArea">
+      <div class="canvas-toolbar">
+        <span class="tool-label">Tool:</span>
+        <div class="tool-group">
+          <button class="tool-btn active" data-tool="select" title="Select (S)">
+            <svg viewBox="0 0 24 24"><path d="M4 4l7 18 3-7 7-3z"/></svg>
+            Select
+          </button>
+          <button class="tool-btn" data-tool="wire" title="Draw wire (W)">
+            <svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg>
+            Wire
+          </button>
+          <button class="tool-btn" data-tool="delete" title="Delete (Del)">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+            Delete
+          </button>
+        </div>
+        <span class="canvas-hint" id="canvasHint">Click a component card to place, or drag from the palette</span>
+      </div>
+      <div class="canvas-wrapper" id="canvasWrapper">
+        <canvas id="circuitCanvas"></canvas>
+        <div class="canvas-placeholder" id="canvasPlaceholder">
+          <svg viewBox="0 0 80 80" class="placeholder-icon">
+            <rect x="10" y="35" width="60" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+            <line x1="0" y1="40" x2="10" y2="40" stroke="currentColor" stroke-width="2"/>
+            <line x1="70" y1="40" x2="80" y2="40" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <p>Select an example or drag components here to start building</p>
+        </div>
+      </div>
+      <!-- property editor popup -->
+      <div class="prop-popup hidden" id="propPopup">
+        <div class="prop-popup-inner">
+          <h4 id="propTitle">Properties</h4>
+          <div id="propFields"></div>
+          <div class="prop-actions">
+            <button id="propDelete" class="btn-danger-sm">Delete</button>
+            <button id="propClose" class="btn-sm">Close</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL: results + equations -->
+    <aside class="panel panel-right" id="rightPanel">
+      <div class="panel-section">
+        <h3 class="panel-heading">Results</h3>
+        <div id="resultsArea" class="results-empty">
+          <p>Solve the circuit to see node voltages, branch currents, and power.</p>
+        </div>
+      </div>
+      <div class="panel-section" id="equationsSection" style="display:none">
+        <div class="equations-header">
+          <h3 class="panel-heading">Equations</h3>
+          <button class="collapse-btn" id="eqToggle">Hide</button>
+        </div>
+        <div id="equationsArea" class="equations-body"></div>
+      </div>
+      <div class="panel-section">
+        <h3 class="panel-heading">Theory</h3>
+        <div class="theory-tabs">
+          <button class="theory-tab active" data-tab="kcl">KCL</button>
+          <button class="theory-tab" data-tab="kvl">KVL</button>
+          <button class="theory-tab" data-tab="nodal">Nodal</button>
+          <button class="theory-tab" data-tab="mesh">Mesh</button>
+          <button class="theory-tab" data-tab="thevenin">Thevenin</button>
+        </div>
+        <div id="theoryContent" class="theory-content"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar" id="statusBar">
+    <span id="statusMsg">Ready</span>
+    <span id="componentCount">0 components</span>
+  </div>
+
+  <script src="solver.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
