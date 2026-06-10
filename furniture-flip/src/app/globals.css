@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-zinc-950 text-zinc-100 antialiased;
+  }
+
+  * {
+    @apply border-zinc-800;
+  }
+}
+
+@layer utilities {
+  .flip-score-ring {
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--score));
+    transition: stroke-dashoffset 1s ease-out;
+  }
+}
