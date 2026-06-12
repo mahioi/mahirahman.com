@@ -14,11 +14,11 @@ let activeTool = 'select';
 let pendingType = null; // component being placed from palette
 let wireStart = null;   // {x, y} snapped
 let isDragging = false;
+let dragMoved = false;
 let dragOffset = { x: 0, y: 0 };
 let undoStack = [];
 let nodeCounter = 0;
 let compCounter = 0;
-let analysisMode = 'nodal';
 const solver = new CircuitSolver();
 
 // ── Utility ──────────────────────────────────────────────────────────────────
@@ -128,9 +128,10 @@ function createWire(x1, y1, x2, y2) {
   return { id, type: 'wire', x1, y1, x2, y2, nodeA: na, nodeB: nb };
 }
 
-// Find existing node at a given grid point
-function resolveNode(x, y) {
+// Find existing node at a given grid point (optionally skipping one component)
+function resolveNode(x, y, excludeId) {
   for (const c of components) {
+    if (c.id === excludeId) continue;
     if (c.type === 'ground' && c.x === x && c.y === y) return c.nodeA;
     if (c.type === 'node' && c.x === x && c.y === y) return c.nodeA;
     if (c.x1 !== undefined) {
@@ -139,10 +140,36 @@ function resolveNode(x, y) {
     }
   }
   for (const w of wires) {
+    if (w.id === excludeId) continue;
     if (w.x1 === x && w.y1 === y) return w.nodeA;
     if (w.x2 === x && w.y2 === y) return w.nodeB;
   }
   return null;
+}
+
+// Connect a freshly placed component's endpoints to any coincident nodes
+function adoptNodesAt(c) {
+  if (c.x1 !== undefined) {
+    const a = resolveNode(c.x1, c.y1, c.id);
+    if (a) c.nodeA = a;
+    const b = resolveNode(c.x2, c.y2, c.id);
+    if (b) c.nodeB = b;
+  } else if (c.x !== undefined) {
+    const a = resolveNode(c.x, c.y, c.id);
+    if (a) c.nodeA = a;
+  }
+}
+
+// After a component moves: give it fresh nodes (dropping stale connections),
+// then re-connect any endpoints that now coincide with other elements
+function reassignAndAdopt(c) {
+  if (c.x1 !== undefined) {
+    c.nodeA = nodeId();
+    c.nodeB = nodeId();
+  } else if (c.x !== undefined) {
+    c.nodeA = nodeId();
+  }
+  adoptNodesAt(c);
 }
 
 // Propagate a node id to all endpoints at this grid point
@@ -224,7 +251,7 @@ function render() {
 
 function drawWire(w) {
   const sel = w.id === selectedId;
-  ctx.strokeStyle = sel ? '#3b82f6' : '#64748b';
+  ctx.strokeStyle = sel ? '#60a5fa' : '#94a3b8';
   ctx.lineWidth = sel ? 2.5 : 2;
   ctx.beginPath();
   ctx.moveTo(w.x1, w.y1);
@@ -239,8 +266,8 @@ function drawWire(w) {
 function drawComponent(c) {
   ctx.save();
   const sel = c.id === selectedId;
-  const accentColor = '#3b82f6';
-  const lineColor = sel ? accentColor : '#1e293b';
+  const accentColor = '#60a5fa';
+  const lineColor = sel ? accentColor : '#cbd5e1';
   ctx.strokeStyle = lineColor;
   ctx.fillStyle = lineColor;
   ctx.lineWidth = sel ? 2.5 : 2;
@@ -256,30 +283,49 @@ function drawComponent(c) {
     ctx.translate(mx, my);
     ctx.rotate(angle);
 
-    const halfLen = COMP_LEN / 2;
+    // Use the component's actual span so leads reach the endpoints
+    const halfLen = (ptDist(c.x1, c.y1, c.x2, c.y2) || COMP_LEN) / 2;
     if (c.type === 'resistor') drawResistor(halfLen, sel);
     else if (c.type === 'vsource') drawVSource(halfLen, c.value, sel);
     else if (c.type === 'isource') drawISource(halfLen, c.value, sel);
     else if (c.type === 'wire') drawWireSeg(halfLen);
 
-    // Label + value
+    // Label + value: above for horizontal components, beside for vertical
     ctx.rotate(-angle);
-    const labelY = -18;
-    ctx.font = '500 11px Inter, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = sel ? accentColor : '#334155';
-    ctx.fillText(c.label, 0, labelY);
-    if (c.value && c.type !== 'wire') {
-      ctx.font = '400 10px JetBrains Mono, monospace';
-      ctx.fillStyle = sel ? accentColor : '#64748b';
-      ctx.fillText(c.value + (c.unit || ''), 0, labelY - 12);
-    }
-
-    // Result overlay
-    if (c._result) {
-      ctx.font = '500 10px JetBrains Mono, monospace';
-      ctx.fillStyle = '#16a34a';
-      ctx.fillText(c._result, 0, 24);
+    const vertical = Math.abs(Math.sin(angle)) > 0.7;
+    const labelColor = sel ? accentColor : '#e2e8f0';
+    const valueColor = sel ? accentColor : '#94a3b8';
+    if (vertical) {
+      ctx.textAlign = 'right';
+      ctx.font = '500 11px Inter, sans-serif';
+      ctx.fillStyle = labelColor;
+      if (c.label) ctx.fillText(c.label, -26, 0);
+      if (c.value && c.type !== 'wire') {
+        ctx.font = '400 10px JetBrains Mono, monospace';
+        ctx.fillStyle = valueColor;
+        ctx.fillText(c.value + (c.unit || ''), -26, 13);
+      }
+      if (c._result) {
+        ctx.textAlign = 'left';
+        ctx.font = '500 10px JetBrains Mono, monospace';
+        ctx.fillStyle = '#22c55e';
+        ctx.fillText(c._result, 26, 4);
+      }
+    } else {
+      ctx.textAlign = 'center';
+      ctx.font = '500 11px Inter, sans-serif';
+      ctx.fillStyle = labelColor;
+      if (c.label) ctx.fillText(c.label, 0, -18);
+      if (c.value && c.type !== 'wire') {
+        ctx.font = '400 10px JetBrains Mono, monospace';
+        ctx.fillStyle = valueColor;
+        ctx.fillText(c.value + (c.unit || ''), 0, -30);
+      }
+      if (c._result) {
+        ctx.font = '500 10px JetBrains Mono, monospace';
+        ctx.fillStyle = '#22c55e';
+        ctx.fillText(c._result, 0, 24);
+      }
     }
   }
   ctx.restore();
@@ -343,7 +389,7 @@ function drawWireSeg(halfLen) {
 }
 
 function drawGround(x, y, sel) {
-  ctx.strokeStyle = sel ? '#3b82f6' : '#1e293b';
+  ctx.strokeStyle = sel ? '#60a5fa' : '#cbd5e1';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(x, y); ctx.lineTo(x, y + 12); ctx.stroke();
@@ -356,17 +402,17 @@ function drawGround(x, y, sel) {
   }
   // Label
   ctx.font = '10px Inter';
-  ctx.fillStyle = sel ? '#3b82f6' : '#64748b';
+  ctx.fillStyle = sel ? '#60a5fa' : '#94a3b8';
   ctx.textAlign = 'center';
   ctx.fillText('GND', x, y + 36);
   if (sel) drawSelectionRing(x, y + 18, 22);
 }
 
 function drawNode(x, y, label, sel) {
-  ctx.fillStyle = sel ? '#3b82f6' : '#1e293b';
+  ctx.fillStyle = sel ? '#60a5fa' : '#cbd5e1';
   ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
   ctx.font = '500 10px Inter';
-  ctx.fillStyle = sel ? '#3b82f6' : '#334155';
+  ctx.fillStyle = sel ? '#60a5fa' : '#e2e8f0';
   ctx.textAlign = 'center';
   ctx.fillText(label, x, y - 10);
   if (sel) drawSelectionRing(x, y, 12);
@@ -390,6 +436,7 @@ function onMouseDown(e) {
     saveUndo();
     const c = createComponent(pendingType, x, y);
     components.push(c);
+    adoptNodesAt(c);
     pendingType = null;
     canvas.style.cursor = 'default';
     document.querySelectorAll('.comp-card.active').forEach(el => el.classList.remove('active'));
@@ -433,6 +480,7 @@ function onMouseDown(e) {
   if (hit) {
     selectedId = hit.id;
     isDragging = true;
+    dragMoved = false;
     if (hit.x1 !== undefined) {
       dragOffset = { x: x - hit.x1, y: y - hit.y1 };
     } else {
@@ -462,10 +510,12 @@ function onMouseMove(e) {
     if (c.x1 !== undefined) {
       const dx = x - dragOffset.x - c.x1;
       const dy = y - dragOffset.y - c.y1;
+      if (dx !== 0 || dy !== 0) dragMoved = true;
       c.x1 += dx; c.y1 += dy;
       c.x2 += dx; c.y2 += dy;
       dragOffset = { x: x - c.x1, y: y - c.y1 };
     } else {
+      if (c.x !== x - dragOffset.x || c.y !== y - dragOffset.y) dragMoved = true;
       c.x = x - dragOffset.x;
       c.y = y - dragOffset.y;
     }
@@ -476,6 +526,11 @@ function onMouseMove(e) {
 function onMouseUp(e) {
   if (isDragging) {
     isDragging = false;
+    if (dragMoved && selectedId) {
+      const c = components.find(c => c.id === selectedId);
+      if (c) reassignAndAdopt(c);
+    }
+    dragMoved = false;
     render();
   }
 }
@@ -553,6 +608,7 @@ function rotateComponent(c) {
   c.y1 = snap(my - dx / 2);
   c.x2 = snap(mx + (-dy) / 2);
   c.y2 = snap(my + dx / 2);
+  reassignAndAdopt(c);
   render();
 }
 
@@ -586,6 +642,7 @@ function initPaletteDrag() {
     saveUndo();
     const c = createComponent(type, x, y);
     components.push(c);
+    adoptNodesAt(c);
     document.getElementById('canvasPlaceholder').style.display = 'none';
     updateStatus();
     render();
@@ -604,10 +661,6 @@ function initToolbar() {
       canvas.style.cursor = activeTool === 'wire' ? 'crosshair' : activeTool === 'delete' ? 'not-allowed' : 'default';
       setStatus(activeTool === 'wire' ? 'Click to start wire, click again to end' : activeTool === 'delete' ? 'Click component or wire to delete' : 'Click to select, double-click to edit');
     });
-  });
-
-  document.querySelectorAll('[name="mode"]').forEach(r => {
-    r.addEventListener('change', e => { analysisMode = e.target.value; });
   });
 
   document.getElementById('btnNew').addEventListener('click', () => {
@@ -660,17 +713,16 @@ const EXAMPLES = {
     };
   },
   parallel: () => {
+    // Vs across R1 ∥ R2: I(R1) = 5 mA, I(R2) = 3.33 mA
     const nA = 'nA', nB = 'nB';
     return {
       components: [
-        { id:'e1', type:'vsource', x1:80, y1:160, x2:80, y2:280, nodeA:nA, nodeB:nB, label:'Vs', value:'10', unit:'V' },
-        { id:'e2', type:'resistor', x1:80, y1:160, x2:240, y2:160, nodeA:nA, nodeB:nA, label:'R1', value:'2000', unit:'Ω' },
-        { id:'e3', type:'resistor', x1:80, y1:220, x2:240, y2:220, nodeA:nA, nodeB:nB, label:'R2', value:'3000', unit:'Ω' },
-        { id:'e4', type:'wire', x1:80, y1:160, x2:80, y2:220, nodeA:nA, nodeB:nA },
-        { id:'e5', type:'wire', x1:240, y1:160, x2:240, y2:220, nodeA:nA, nodeB:nB },
-        { id:'e6', type:'wire', x1:80, y1:280, x2:240, y2:280, nodeA:nB, nodeB:nB },
-        { id:'e7', type:'wire', x1:240, y1:220, x2:240, y2:280, nodeA:nB, nodeB:nB },
-        { id:'e8', type:'ground', x:160, y:280, nodeA:nB, label:'GND' },
+        { id:'e1', type:'vsource', x1:100, y1:140, x2:100, y2:300, nodeA:nA, nodeB:nB, label:'Vs', value:'10', unit:'V' },
+        { id:'e2', type:'resistor', x1:240, y1:140, x2:240, y2:300, nodeA:nA, nodeB:nB, label:'R1', value:'2000', unit:'Ω' },
+        { id:'e3', type:'resistor', x1:380, y1:140, x2:380, y2:300, nodeA:nA, nodeB:nB, label:'R2', value:'3000', unit:'Ω' },
+        { id:'e4', type:'wire', x1:100, y1:140, x2:380, y2:140, nodeA:nA, nodeB:nA },
+        { id:'e5', type:'wire', x1:100, y1:300, x2:380, y2:300, nodeA:nB, nodeB:nB },
+        { id:'e6', type:'ground', x:320, y:300, nodeA:nB, label:'GND' },
       ],
       wires: []
     };
@@ -690,15 +742,17 @@ const EXAMPLES = {
     };
   },
   current_divider: () => {
-    const nA = 'nA', nB = 'nB';
+    // 6 mA into R1 ∥ R2 = 2 kΩ → V = 12 V, I(R1) = 4 mA, I(R2) = 2 mA.
+    // Source arrow points toward nodeB (top rail), injecting current there.
+    const nT = 'nT', nG = 'nG';
     return {
       components: [
-        { id:'e1', type:'isource', x1:80, y1:220, x2:80, y2:140, nodeA:nA, nodeB:nB, label:'Is', value:'0.006', unit:'A' },
-        { id:'e2', type:'resistor', x1:80, y1:140, x2:280, y2:140, nodeA:nA, nodeB:nB, label:'R1', value:'3000', unit:'Ω' },
-        { id:'e3', type:'resistor', x1:80, y1:220, x2:280, y2:220, nodeA:nB, nodeB:nA, label:'R2', value:'6000', unit:'Ω' },
-        { id:'e4', type:'wire', x1:80, y1:140, x2:80, y2:220, nodeA:nA, nodeB:nB },
-        { id:'e5', type:'wire', x1:280, y1:140, x2:280, y2:220, nodeA:nB, nodeB:nA },
-        { id:'e6', type:'ground', x:180, y:220, nodeA:nB, label:'GND' },
+        { id:'e1', type:'isource', x1:100, y1:300, x2:100, y2:140, nodeA:nG, nodeB:nT, label:'Is', value:'0.006', unit:'A' },
+        { id:'e2', type:'resistor', x1:240, y1:140, x2:240, y2:300, nodeA:nT, nodeB:nG, label:'R1', value:'3000', unit:'Ω' },
+        { id:'e3', type:'resistor', x1:380, y1:140, x2:380, y2:300, nodeA:nT, nodeB:nG, label:'R2', value:'6000', unit:'Ω' },
+        { id:'e4', type:'wire', x1:100, y1:140, x2:380, y2:140, nodeA:nT, nodeB:nT },
+        { id:'e5', type:'wire', x1:100, y1:300, x2:380, y2:300, nodeA:nG, nodeB:nG },
+        { id:'e6', type:'ground', x:320, y:300, nodeA:nG, label:'GND' },
       ],
       wires: []
     };
@@ -718,32 +772,36 @@ const EXAMPLES = {
     };
   },
   wheatstone: () => {
-    const n1='n1', n2='n2', n3='n3', n4='n4', nG='nG';
+    // H-bridge drawing: two vertical dividers, Rg bridges the midpoints
+    const n1='n1', n2='n2', n3='n3', nG='nG';
     return {
       components: [
-        { id:'e1', type:'vsource', x1:80, y1:140, x2:80, y2:300, nodeA:n1, nodeB:nG, label:'Vs', value:'10', unit:'V' },
-        { id:'e2', type:'resistor', x1:80, y1:140, x2:220, y2:200, nodeA:n1, nodeB:n2, label:'R1', value:'1000', unit:'Ω' },
-        { id:'e3', type:'resistor', x1:80, y1:140, x2:220, y2:100, nodeA:n1, nodeB:n3, label:'R2', value:'2000', unit:'Ω' },
-        { id:'e4', type:'resistor', x1:220, y1:200, x2:360, y2:300, nodeA:n2, nodeB:nG, label:'R3', value:'3000', unit:'Ω' },
-        { id:'e5', type:'resistor', x1:220, y1:100, x2:360, y2:300, nodeA:n3, nodeB:nG, label:'R4', value:'3000', unit:'Ω' },
-        { id:'e6', type:'resistor', x1:220, y1:100, x2:220, y2:200, nodeA:n3, nodeB:n2, label:'Rg', value:'1000', unit:'Ω' },
-        { id:'e7', type:'wire', x1:80, y1:300, x2:360, y2:300, nodeA:nG, nodeB:nG },
-        { id:'e8', type:'ground', x:220, y:300, nodeA:nG, label:'GND' },
+        { id:'e1', type:'vsource', x1:160, y1:160, x2:160, y2:380, nodeA:n1, nodeB:nG, label:'Vs', value:'10', unit:'V' },
+        { id:'e2', type:'resistor', x1:380, y1:160, x2:380, y2:270, nodeA:n1, nodeB:n2, label:'R1', value:'1000', unit:'Ω' },
+        { id:'e3', type:'resistor', x1:540, y1:160, x2:540, y2:270, nodeA:n1, nodeB:n3, label:'R2', value:'2000', unit:'Ω' },
+        { id:'e4', type:'resistor', x1:380, y1:270, x2:380, y2:380, nodeA:n2, nodeB:nG, label:'R3', value:'3000', unit:'Ω' },
+        { id:'e5', type:'resistor', x1:540, y1:270, x2:540, y2:380, nodeA:n3, nodeB:nG, label:'R4', value:'3000', unit:'Ω' },
+        { id:'e6', type:'resistor', x1:380, y1:270, x2:540, y2:270, nodeA:n2, nodeB:n3, label:'Rg', value:'1000', unit:'Ω' },
+        { id:'e7', type:'wire', x1:160, y1:160, x2:540, y2:160, nodeA:n1, nodeB:n1 },
+        { id:'e8', type:'wire', x1:160, y1:380, x2:540, y2:380, nodeA:nG, nodeB:nG },
+        { id:'e9', type:'ground', x:270, y:380, nodeA:nG, label:'GND' },
       ],
       wires: []
     };
   },
   superposition: () => {
-    const nA='nA', nB='nB', nC='nC';
+    // Two-source circuit: V1—R1—(nB)—R2—V2 with R3 from nB to ground.
+    // KCL at nB: (vB−6)/2k + vB/6k + (vB−4)/3k = 0 → vB = 4.333 V
+    const nA='nA', nB='nB', nC='nC', nD='nD';
     return {
       components: [
         { id:'e1', type:'vsource', x1:80, y1:140, x2:80, y2:300, nodeA:nA, nodeB:nC, label:'V1', value:'6', unit:'V' },
-        { id:'e2', type:'vsource', x1:360, y1:140, x2:360, y2:300, nodeA:nC, nodeB:nB, label:'V2', value:'4', unit:'V' },
+        { id:'e2', type:'vsource', x1:360, y1:140, x2:360, y2:300, nodeA:nD, nodeB:nC, label:'V2', value:'4', unit:'V' },
         { id:'e3', type:'resistor', x1:80, y1:140, x2:220, y2:140, nodeA:nA, nodeB:nB, label:'R1', value:'2000', unit:'Ω' },
-        { id:'e4', type:'resistor', x1:220, y1:140, x2:360, y2:140, nodeA:nB, nodeB:nC, label:'R2', value:'3000', unit:'Ω' },
+        { id:'e4', type:'resistor', x1:220, y1:140, x2:360, y2:140, nodeA:nB, nodeB:nD, label:'R2', value:'3000', unit:'Ω' },
         { id:'e5', type:'resistor', x1:220, y1:140, x2:220, y2:300, nodeA:nB, nodeB:nC, label:'R3', value:'6000', unit:'Ω' },
         { id:'e6', type:'wire', x1:80, y1:300, x2:360, y2:300, nodeA:nC, nodeB:nC },
-        { id:'e7', type:'ground', x:220, y:300, nodeA:nC, label:'GND' },
+        { id:'e7', type:'ground', x:280, y:300, nodeA:nC, label:'GND' },
       ],
       wires: []
     };
@@ -770,7 +828,7 @@ function runSolve() {
   const allComps = [...components, ...wires];
   if (allComps.length === 0) { setStatus('Nothing to solve.'); return; }
 
-  const result = solver.solve(allComps, analysisMode);
+  const result = solver.solve(allComps);
 
   if (result.error) {
     showError(result.error);
