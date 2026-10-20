@@ -3,7 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mahi Rahman | Electrical Engineer</title>
+  <title>Mahi Rahman | Electrical Engineering @ Georgia Tech</title>
+  <meta name="description" content="Mahi Rahman is an Electrical Engineering student at Georgia Tech building embedded systems, PCBs, edge AI, and driver-assist software.">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mahi Rahman | Electrical Engineering @ Georgia Tech">
+  <meta property="og:description" content="Embedded systems, PCBs, edge AI, and driver-assist software. Portfolio of Mahi Rahman.">
+  <meta property="og:url" content="https://mahirahman.com/">
+  <meta name="twitter:card" content="summary">
+  <script>
+    // Apply saved or system theme before first paint to avoid a flash
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +28,7 @@
 </head>
 <body>
   <!-- ===== NAVIGATION ===== -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <nav id="navbar">
     <div class="nav-container">
       <a href="#hero" class="nav-logo">MR<span class="accent">.</span></a>
@@ -25,6 +43,12 @@
         <li><a href="#goals">Goals</a></li>
         <li><a href="#resume">Resume</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark theme" title="Toggle theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </li>
       </ul>
     </div>
   </nav>
@@ -44,6 +68,31 @@
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary">View My Work</a>
         <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-now">
+        <span class="now-dot"></span>
+        <span class="now-label">Now</span>
+        <span>Function Engineering</span><span class="now-sep">&middot;</span>
+        <span>EcoCAR CAV subteam</span><span class="now-sep">&middot;</span>
+        <span>Hacking driver-assist on my own Sienna</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" data-count="19" data-prefix="~">0</span>
+          <span class="stat-label">tokens/sec, LLM on an ESP32</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="3.9" data-decimals="2">0</span>
+          <span class="stat-label">transfer GPA</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">CAN</span>
+          <span class="stat-label">driver-assist work on my own car</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">'28</span>
+          <span class="stat-label">Georgia Tech Electrical Engineering</span>
+        </div>
       </div>
       <div class="hero-scroll-indicator">
         <div class="scroll-line"></div>
@@ -74,7 +123,8 @@
         </div>
         <div class="about-text">
           <p>
-            I'm Mahi Rahman, a sophomore Electrical Engineering student at the Georgia Institute of Technology.
+            I'm Mahi Rahman, an Electrical Engineering student at the Georgia Institute of Technology (class of 2028),
+            where I transferred in from Georgia Gwinnett College with a 3.90 GPA.
             Born and raised in Atlanta, Georgia, I grew up surrounded by one of the fastest-growing tech ecosystems
             in the Southeast. The city's vibrant innovation scene, from the startups along the Atlanta Tech Village
             corridor to the engineering powerhouses headquartered nearby, sparked my curiosity early and set me on
@@ -96,10 +146,12 @@
             firmware and summiting a ridge at sunrise.
           </p>
           <p>
-            I'm currently exploring the intersections of semiconductors, electric circuits, power systems, and robotics
-            as I work to find where I can make the greatest impact. My goal is to become an industry engineer at the
-            forefront of hardware innovation, designing the chips, circuits, and systems that power the next generation
-            of technology.
+            Right now I'm working part-time at Function Engineering alongside electrical and mechanical engineers,
+            contributing to the Connected and Automated Vehicles subteam on Georgia Tech's EcoCAR team, and running my
+            own modified driver-assist software on a 2020 Toyota Sienna. I'm exploring the intersections of embedded
+            systems, autonomy, circuits, and power systems as I work to find where I can make the greatest impact. My goal
+            is to become an industry engineer at the forefront of hardware innovation, designing the systems that power
+            the next generation of technology.
           </p>
         </div>
       </div>
@@ -151,36 +203,47 @@
             <svg viewBox="0 0 48 48" fill="none"><path d="M10 38l8-12 6 6 8-14 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="10" width="32" height="28" rx="3" stroke="currentColor" stroke-width="2"/></svg>
           </div>
           <h3>Programming</h3>
-          <p>Working proficiency in C/C++, Python, JavaScript, and TypeScript with a focus on continuous improvement.</p>
+          <p>Working proficiency in Python, C/C++, JavaScript, and TypeScript, from firmware to vision pipelines to web.</p>
+        </div>
+        <div class="skill-card" data-tilt>
+          <div class="skill-icon">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M6 32l3-9a4 4 0 013.7-2.6h22.6A4 4 0 0139 23l3 9v5h-5v-3H11v3H6v-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="30" r="2" fill="currentColor"/><circle cx="33" cy="30" r="2" fill="currentColor"/><path d="M16 14c5-4 11-4 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Autonomous Vehicles</h3>
+          <p>Driver-assist software with Sunnypilot/openpilot, CAN bus and OBD-II diagnostics, and vehicle control tuning on a real car.</p>
+        </div>
+        <div class="skill-card" data-tilt>
+          <div class="skill-icon">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>Computer Vision</h3>
+          <p>Object detection pipelines with YOLO and OpenCV, plus edge AI that runs on microcontrollers without the cloud.</p>
         </div>
       </div>
       <div class="skills-tools">
         <h3>Tools & Technologies</h3>
         <div class="tools-ticker">
           <div class="tools-track">
-            <span class="tool-tag">C/C++</span>
             <span class="tool-tag">Python</span>
+            <span class="tool-tag">C/C++</span>
+            <span class="tool-tag">Embedded C</span>
             <span class="tool-tag">JavaScript</span>
             <span class="tool-tag">TypeScript</span>
             <span class="tool-tag">ESP32</span>
             <span class="tool-tag">Arduino</span>
+            <span class="tool-tag">Raspberry Pi</span>
+            <span class="tool-tag">Altium Designer</span>
+            <span class="tool-tag">Fusion 360</span>
+            <span class="tool-tag">Sunnypilot / openpilot</span>
+            <span class="tool-tag">CAN bus</span>
+            <span class="tool-tag">OBD-II</span>
+            <span class="tool-tag">I2C / SPI / UART</span>
+            <span class="tool-tag">OpenCV</span>
+            <span class="tool-tag">YOLO</span>
             <span class="tool-tag">3D Printing</span>
+            <span class="tool-tag">CNC & Laser Cutting</span>
             <span class="tool-tag">Soldering</span>
             <span class="tool-tag">Git/GitHub</span>
-            <span class="tool-tag">Embedded C</span>
-            <span class="tool-tag">Oscilloscope</span>
-            <span class="tool-tag">Multimeter</span>
-            <!-- Duplicate for seamless scroll -->
-            <span class="tool-tag">C/C++</span>
-            <span class="tool-tag">Python</span>
-            <span class="tool-tag">JavaScript</span>
-            <span class="tool-tag">TypeScript</span>
-            <span class="tool-tag">ESP32</span>
-            <span class="tool-tag">Arduino</span>
-            <span class="tool-tag">3D Printing</span>
-            <span class="tool-tag">Soldering</span>
-            <span class="tool-tag">Git/GitHub</span>
-            <span class="tool-tag">Embedded C</span>
             <span class="tool-tag">Oscilloscope</span>
             <span class="tool-tag">Multimeter</span>
           </div>
@@ -195,9 +258,146 @@
       <h2 class="section-title"><span class="section-number">03.</span> Projects</h2>
       <p class="section-subtitle">A selection of hands-on engineering projects I've built. This section will grow throughout my time at Georgia Tech.</p>
 
-      <div class="projects-grid">
+      <div class="filter-bar" id="projectFilters" role="group" aria-label="Filter projects">
+        <button class="filter-chip active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="auto">Autonomy &amp; Vehicles</button>
+        <button class="filter-chip" data-filter="embedded">Embedded</button>
+        <button class="filter-chip" data-filter="ai">AI / Vision</button>
+        <button class="filter-chip" data-filter="hardware">PCB &amp; Hardware</button>
+      </div>
+
+      <!-- Interactive demo -->
+      <div class="demo-panel" id="laneDemo">
+        <div class="demo-head">
+          <span class="demo-kicker">Try it</span>
+          <h3>Lane-change check, simplified</h3>
+          <p>My side-camera project labels each detected vehicle <strong>safe</strong>, <strong>caution</strong>, or <strong>unsafe</strong> for a lane change using distance and closing speed. Drag the sliders to see the idea.</p>
+        </div>
+        <div class="demo-body">
+          <svg class="demo-scene" id="demoScene" viewBox="0 0 640 220" role="img" aria-label="Top-down view of a car and a vehicle approaching in the next lane">
+            <rect x="0" y="30" width="640" height="160" rx="10" class="demo-road"/>
+            <line x1="0" y1="110" x2="640" y2="110" class="demo-lane"/>
+            <!-- ego car (lower lane) -->
+            <g transform="translate(470 150)">
+              <rect x="-34" y="-15" width="68" height="30" rx="9" class="demo-ego"/>
+              <rect x="6" y="-10" width="18" height="20" rx="4" class="demo-glass"/>
+              <text x="0" y="5" text-anchor="middle" class="demo-car-label">ME</text>
+            </g>
+            <!-- other car (upper lane) -->
+            <g id="demoOther" transform="translate(300 70)">
+              <rect id="demoBox" x="-42" y="-22" width="84" height="44" rx="8" class="demo-box"/>
+              <rect x="-34" y="-14" width="68" height="28" rx="8" class="demo-other"/>
+              <rect x="6" y="-9" width="16" height="18" rx="4" class="demo-glass"/>
+            </g>
+            <path d="M470 120 L470 100" class="demo-arrow"/>
+          </svg>
+          <div class="demo-controls">
+            <label>Distance behind me <output id="distOut">25 m</output>
+              <input type="range" id="distRange" min="2" max="60" value="25" step="1">
+            </label>
+            <label>Closing speed <output id="spdOut">4 m/s</output>
+              <input type="range" id="spdRange" min="-4" max="14" value="4" step="1">
+            </label>
+            <div class="demo-result" id="demoResult" data-state="safe">
+              <span class="demo-pill" id="demoPill">SAFE</span>
+              <span class="demo-gap" id="demoGap"></span>
+            </div>
+          </div>
+        </div>
+        <p class="demo-note">Illustration only. Demo rules: within 6 m is unsafe, otherwise a time gap under 2.5 s is unsafe and under 5 s is caution. These cut-offs are not my tuned values.</p>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Comma Four Driver-Assist -->
+        <div class="project-card" id="project-comma" data-cat="auto">
+          <div class="project-card-inner">
+            <div class="project-card-front">
+              <div class="project-image-placeholder art">
+                <img src="images/comma-four.svg" alt="Concept diagram of lane centering on a road" data-full="images/comma-four.svg">
+                <span class="badge-live">Ongoing</span>
+              </div>
+              <div class="project-info">
+                <span class="project-tag">Autonomy</span>
+                <span class="project-tag">Python</span>
+                <span class="project-tag">CAN</span>
+                <h3>Comma Four Driver-Assist on a 2020 Sienna</h3>
+                <p class="project-date">Fall 2026 | Personal Project</p>
+                <p class="project-hint">Click to read more</p>
+              </div>
+            </div>
+            <div class="project-card-back">
+              <h3>Comma Four Driver-Assist on a 2020 Sienna</h3>
+              <div class="project-details">
+                <h4>Overview</h4>
+                <p>
+                  I installed a Comma Four, an add-on device that provides lane centering and adaptive cruise,
+                  on my 2020 Toyota Sienna, and I run my own modified fork of Sunnypilot, the open-source driving
+                  software behind it. It's a driver-assist system I can read, change, and test on a real car.
+                </p>
+                <h4>What I've done so far</h4>
+                <p>
+                  I adjusted lateral (steering) control settings in the Python code and tested the changes while
+                  driving. I also debugged why the car stopped being recognized when the factory DSU was unplugged,
+                  which is a step toward full longitudinal (speed) control.
+                </p>
+                <h4>Bench research</h4>
+                <p>
+                  Alongside the car work, I'm researching a Sienna electric power steering unit on the bench to
+                  understand how its firmware limits torque commands.
+                </p>
+                <h4>Why it's interesting</h4>
+                <p>
+                  Working on a real vehicle ties together CAN messaging, control tuning, and debugging a system
+                  you can't simply reset. It builds directly on my automotive technician background and feeds
+                  into my lane-change classifier project.
+                </p>
+              </div>
+              <p class="project-hint">Click to go back</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lane-Change Safety Classifier -->
+        <div class="project-card" id="project-lane" data-cat="auto ai">
+          <div class="project-card-inner">
+            <div class="project-card-front">
+              <div class="project-image-placeholder art">
+                <img src="images/lane-classifier.svg" alt="Concept diagram of vehicles labelled safe, caution, unsafe" data-full="images/lane-classifier.svg">
+                <span class="badge-live">In progress</span>
+              </div>
+              <div class="project-info">
+                <span class="project-tag">Computer Vision</span>
+                <span class="project-tag">YOLO</span>
+                <span class="project-tag">OpenCV</span>
+                <h3>Vehicle Lane-Change Safety Classifier</h3>
+                <p class="project-date">Fall 2026 | Personal Project</p>
+                <p class="project-hint">Click to read more</p>
+              </div>
+            </div>
+            <div class="project-card-back">
+              <h3>Vehicle Lane-Change Safety Classifier</h3>
+              <div class="project-details">
+                <h4>Overview</h4>
+                <p>
+                  I'm building a side-facing camera pipeline that detects vehicles with a YOLO object detection
+                  model and labels each one safe, caution, or unsafe for a lane change.
+                </p>
+                <h4>How it works</h4>
+                <p>
+                  Classification uses estimated distance and closing speed against tuned thresholds. The output is
+                  designed to feed a custom message into Comma Four Sunnypilot on my 2020 Toyota Sienna, so the
+                  driver-assist system can reason about the lane next to the car.
+                </p>
+                <h4>Stack</h4>
+                <p>Python, OpenCV, and YOLO. The detection model work is still in progress.</p>
+              </div>
+              <p class="project-hint">Click to go back</p>
+            </div>
+          </div>
+        </div>
+
         <!-- Project 1: Soil Moisture -->
-        <div class="project-card" id="project-soil">
+        <div class="project-card" id="project-soil" data-cat="embedded">
           <div class="project-card-inner">
             <div class="project-card-front">
               <div class="project-image-placeholder">
@@ -278,7 +478,7 @@
         </div>
 
         <!-- Project 2: ESP32 LLM -->
-        <div class="project-card" id="project-llm">
+        <div class="project-card" id="project-llm" data-cat="ai embedded">
           <div class="project-card-inner">
             <div class="project-card-front">
               <div class="project-image-placeholder">
@@ -355,7 +555,7 @@
         </div>
 
         <!-- Project 4: Introductory PCB Design -->
-        <div class="project-card" id="project-pcb">
+        <div class="project-card" id="project-pcb" data-cat="hardware">
           <div class="project-card-inner">
             <div class="project-card-front">
               <div class="project-image-placeholder">
@@ -445,7 +645,7 @@
         </div>
 
         <!-- Project 3: ESP32 ChatGPT Display -->
-        <div class="project-card" id="project-chatgpt">
+        <div class="project-card" id="project-chatgpt" data-cat="ai embedded">
           <div class="project-card-inner">
             <div class="project-card-front">
               <div class="project-image-placeholder">
@@ -530,6 +730,42 @@
       <h2 class="section-title"><span class="section-number">04.</span> Experience</h2>
       <div class="timeline">
         <div class="timeline-item" data-aos>
+          <div class="timeline-marker now"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">Oct 2026 &ndash; Present</span>
+            <h3>Part-Time Engineering Employee</h3>
+            <h4>Function Engineering, Inc. &middot; Atlanta, GA</h4>
+            <ul>
+              <li>Work alongside electrical and mechanical engineers on client product development.</li>
+              <li>Building hands-on skills in PCB design, firmware, cable assemblies, and soldering.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item" data-aos>
+          <div class="timeline-marker now"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">Fall 2026 &ndash; Present</span>
+            <h3>Connected &amp; Automated Vehicles Subteam</h3>
+            <h4>Georgia Tech EcoCAR EV Challenge (VIP)</h4>
+            <ul>
+              <li>Member of the CAV subteam, working on vehicle electrification and automation.</li>
+              <li>Weekly team meetings and shop nights in a multi-disciplinary engineering team.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item" data-aos>
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">May &ndash; Aug 2026</span>
+            <h3>Intern</h3>
+            <h4>Georgia AIM &middot; Russell Innovation Center for Entrepreneurs, Atlanta, GA</h4>
+            <ul>
+              <li>Set up, operated, and maintained robotic arms, CNC equipment, 3D printers, a laser cutter, and drones.</li>
+              <li>Diagnosed and fixed equipment faults on-site across multi-stop deployments with no dedicated shop support.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item" data-aos>
           <div class="timeline-marker"></div>
           <div class="timeline-content">
             <span class="timeline-date">June &ndash; July 2023</span>
@@ -545,12 +781,13 @@
         <div class="timeline-item" data-aos>
           <div class="timeline-marker"></div>
           <div class="timeline-content">
-            <span class="timeline-date">Previous Experience</span>
-            <h3>Automotive Technician</h3>
+            <span class="timeline-date">Feb 2024 &ndash; Sep 2026</span>
+            <h3>Express Technician</h3>
             <h4>Rick Hendrick Chevrolet</h4>
             <ul>
-              <li>Diagnosed and repaired complex automotive electrical and mechanical systems, developing strong troubleshooting instincts that translate directly to hardware debugging.</li>
-              <li>Gained hands-on experience with diagnostic tools, wiring harnesses, and system schematics, building a practical understanding of real-world engineered systems.</li>
+              <li>Diagnosed and serviced 15&ndash;20 vehicles per shift, reading sensor and control-system data to isolate faults.</li>
+              <li>Documented every inspection and outcome for safety compliance and traceability.</li>
+              <li>Developed strong troubleshooting instincts that translate directly to hardware debugging.</li>
               <li>Strengthened communication skills by explaining technical issues and repair options to customers in clear, non-technical language.</li>
             </ul>
           </div>
@@ -598,7 +835,7 @@
             </div>
             <div class="step-content">
               <h3>Build a Strong Technical Foundation</h3>
-              <span class="step-timeline">Now &ndash; Spring 2027</span>
+              <span class="step-timeline">Now &ndash; Spring 2028</span>
               <p>
                 Complete core ECE coursework in circuit analysis, semiconductor devices, power electronics, and signals
                 and systems. Pursue advanced electives in VLSI design and embedded systems to develop specialized depth
@@ -613,7 +850,7 @@
             </div>
             <div class="step-content">
               <h3>Gain Industry Experience Through Internships</h3>
-              <span class="step-timeline">Summer 2026 &ndash; Summer 2028</span>
+              <span class="step-timeline">Summer 2027 &ndash; Summer 2028</span>
               <p>
                 Secure internships or co-op positions at semiconductor, automotive, or robotics companies, targeting
                 organizations like NVIDIA, Tesla, Rivian, or Toyota. Focus on roles involving hardware design, embedded
@@ -628,8 +865,8 @@
               <svg viewBox="0 0 40 40" fill="none"><path d="M10 30l6-8 5 4 9-14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="8" width="28" height="24" rx="3" stroke="currentColor" stroke-width="2"/></svg>
             </div>
             <div class="step-content">
-              <h3>Engage in Undergraduate Research</h3>
-              <span class="step-timeline">Spring 2026 &ndash; Graduation</span>
+              <h3>Engage in Undergraduate Research & Vertically Integrated Projects</h3>
+              <span class="step-timeline">Fall 2026 &ndash; Graduation</span>
               <p>
                 Join a research lab at Georgia Tech focused on power systems, robotics, or semiconductor devices. Contribute
                 to publishable work and gain exposure to cutting-edge methods that go beyond the classroom. Research experience
@@ -721,7 +958,7 @@
   <!-- ===== FOOTER ===== -->
   <footer>
     <div class="container">
-      <p>Designed & Built by Mahi Rahman &middot; 2025</p>
+      <p>Designed & Built by Mahi Rahman &middot; 2026</p>
       <p class="footer-sub">Georgia Institute of Technology &middot; Electrical Engineering</p>
     </div>
   </footer>

@@ -1,10 +1,10 @@
 // ===== TYPING EFFECT =====
 const typedPhrases = [
+  'driver-assist software.',
   'embedded systems.',
-  'circuit designs.',
-  'IoT devices.',
-  'the future of hardware.',
-  'things that matter.'
+  'custom PCBs.',
+  'edge AI.',
+  'things that move.'
 ];
 
 let phraseIndex = 0;
@@ -266,3 +266,117 @@ window.addEventListener('scroll', () => {
     svg.style.transform = `translateY(${scrolled * 0.15}px)`;
   }
 });
+
+
+// ===== THEME TOGGLE =====
+const themeToggle = document.getElementById('themeToggle');
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+}
+
+// ===== SCROLL PROGRESS BAR =====
+const progressBar = document.getElementById('scrollProgress');
+function updateProgress() {
+  if (!progressBar) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
+updateProgress();
+
+// ===== HERO STAT COUNTERS =====
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.stat-num[data-count]').forEach(el => {
+  const target = parseFloat(el.dataset.count);
+  const decimals = parseInt(el.dataset.decimals || '0', 10);
+  const prefix = el.dataset.prefix || '';
+  const render = v => { el.textContent = prefix + v.toFixed(decimals); };
+  if (reduceMotion) { render(target); return; }
+  const duration = 1400;
+  const delay = 1700;
+  let start = null;
+  function tick(ts) {
+    if (start === null) start = ts;
+    const t = Math.min((ts - start) / duration, 1);
+    render(target * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  setTimeout(() => requestAnimationFrame(tick), delay);
+});
+
+// ===== TOOLS TICKER: clone for a seamless loop =====
+const toolsTrack = document.querySelector('.tools-track');
+if (toolsTrack) {
+  [...toolsTrack.children].forEach(node => {
+    const clone = node.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    toolsTrack.appendChild(clone);
+  });
+}
+
+// ===== PROJECT FILTERS =====
+const filterBar = document.getElementById('projectFilters');
+if (filterBar) {
+  filterBar.addEventListener('click', (e) => {
+    const chip = e.target.closest('.filter-chip');
+    if (!chip) return;
+    const filter = chip.dataset.filter;
+    filterBar.querySelectorAll('.filter-chip').forEach(c => c.classList.toggle('active', c === chip));
+    document.querySelectorAll('#projectsGrid .project-card').forEach(card => {
+      const cats = (card.dataset.cat || '').split(' ');
+      const show = filter === 'all' || cats.includes(filter);
+      card.classList.toggle('is-hidden', !show);
+    });
+  });
+}
+
+// ===== LANE-CHANGE DEMO (illustration only) =====
+(function () {
+  const distRange = document.getElementById('distRange');
+  const spdRange = document.getElementById('spdRange');
+  if (!distRange || !spdRange) return;
+  const distOut = document.getElementById('distOut');
+  const spdOut = document.getElementById('spdOut');
+  const result = document.getElementById('demoResult');
+  const pill = document.getElementById('demoPill');
+  const gapEl = document.getElementById('demoGap');
+  const scene = document.getElementById('demoScene');
+  const other = document.getElementById('demoOther');
+
+  const EGO_X = 470;
+  const PX_PER_M = 7; // scene scale
+
+  function classify(dist, closing) {
+    const gap = closing > 0.1 ? dist / closing : Infinity;
+    if (dist < 6) return { state: 'unsafe', gap };
+    if (gap < 2.5) return { state: 'unsafe', gap };
+    if (gap < 5) return { state: 'caution', gap };
+    return { state: 'safe', gap };
+  }
+
+  function update() {
+    const dist = parseFloat(distRange.value);
+    const closing = parseFloat(spdRange.value);
+    const { state, gap } = classify(dist, closing);
+
+    distOut.textContent = dist + ' m';
+    spdOut.textContent = (closing > 0 ? '+' : '') + closing + ' m/s';
+    pill.textContent = state.toUpperCase();
+    result.dataset.state = state;
+    scene.dataset.state = state;
+    gapEl.textContent = isFinite(gap) ? 'time gap ' + gap.toFixed(1) + ' s' : 'not closing in';
+
+    const x = Math.max(60, EGO_X - dist * PX_PER_M);
+    other.setAttribute('transform', 'translate(' + x + ' 70)');
+  }
+
+  distRange.addEventListener('input', update);
+  spdRange.addEventListener('input', update);
+  update();
+})();
