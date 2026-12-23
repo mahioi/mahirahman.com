@@ -2,986 +2,231 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mahi Rahman | Electrical Engineering @ Georgia Tech</title>
-  <meta name="description" content="Mahi Rahman is an Electrical Engineering student at Georgia Tech building embedded systems, PCBs, edge AI, and driver-assist software.">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahi Rahman, electrical engineering at Georgia Tech</title>
+  <meta name="description" content="Mahi Rahman is an electrical engineering student at Georgia Tech working on embedded hardware, PCBs, on-device AI and driver-assist software.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mahi Rahman | Electrical Engineering @ Georgia Tech">
-  <meta property="og:description" content="Embedded systems, PCBs, edge AI, and driver-assist software. Portfolio of Mahi Rahman.">
+  <meta property="og:title" content="Mahi Rahman, electrical engineering at Georgia Tech">
+  <meta property="og:description" content="Embedded hardware, PCBs, on-device AI and driver-assist software.">
   <meta property="og:url" content="https://mahirahman.com/">
-  <meta name="twitter:card" content="summary">
-  <script>
-    // Apply saved or system theme before first paint to avoid a flash
-    (function () {
-      try {
-        var saved = localStorage.getItem('theme');
-        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:image" content="https://mahirahman.com/images/esp32-llm-bench.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- ===== NAVIGATION ===== -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-  <nav id="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="nav-logo">MR<span class="accent">.</span></a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#goals">Goals</a></li>
-        <li><a href="#resume">Resume</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li>
-          <button class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark theme" title="Toggle theme">
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-        </li>
-      </ul>
-    </div>
-  </nav>
+  <a class="skip" href="#projects">Skip to projects</a>
 
-  <!-- ===== HERO SECTION ===== -->
-  <section id="hero">
-    <div class="hero-bg-grid"></div>
-    <div class="hero-content">
-      <p class="hero-greeting">Hello, I'm</p>
-      <h1 class="hero-name">Mahi Rahman</h1>
-      <div class="hero-typed-wrapper">
-        <span class="hero-typed-prefix">I build </span>
-        <span class="hero-typed" id="typedText"></span>
-        <span class="typed-cursor">|</span>
-      </div>
-      <p class="hero-tagline">Electrical Engineering Student at Georgia Tech</p>
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="#contact" class="btn btn-outline">Get in Touch</a>
-      </div>
-      <div class="hero-now">
-        <span class="now-dot"></span>
-        <span class="now-label">Now</span>
-        <span>Function Engineering</span><span class="now-sep">&middot;</span>
-        <span>EcoCAR CAV subteam</span><span class="now-sep">&middot;</span>
-        <span>Hacking driver-assist on my own Sienna</span>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-num" data-count="19" data-prefix="~">0</span>
-          <span class="stat-label">tokens/sec, LLM on an ESP32</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" data-count="3.9" data-decimals="2">0</span>
-          <span class="stat-label">transfer GPA</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">CAN</span>
-          <span class="stat-label">driver-assist work on my own car</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">'28</span>
-          <span class="stat-label">Georgia Tech Electrical Engineering</span>
-        </div>
-      </div>
-      <div class="hero-scroll-indicator">
-        <div class="scroll-line"></div>
-      </div>
-    </div>
-    <!-- Animated circuit traces -->
-    <svg class="circuit-svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
-      <path class="circuit-path cp1" d="M0,400 H200 L250,350 H450 L500,400 H700 L750,300 H900 L950,400 H1200" />
-      <path class="circuit-path cp2" d="M0,500 H150 L200,450 H400 L450,500 H600 L650,400 H850 L900,500 H1200" />
-      <circle class="circuit-node" cx="250" cy="350" r="4" />
-      <circle class="circuit-node" cx="500" cy="400" r="4" />
-      <circle class="circuit-node" cx="750" cy="300" r="4" />
-      <circle class="circuit-node" cx="200" cy="450" r="4" />
-      <circle class="circuit-node" cx="650" cy="400" r="4" />
-    </svg>
-  </section>
+  <header>
+    <a class="name" href="#top">Mahi Rahman</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="Mahi_Rahman_Resume_.pdf">Résumé</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-  <!-- ===== ABOUT SECTION ===== -->
-  <section id="about" class="section">
-    <div class="container">
-      <h2 class="section-title"><span class="section-number">01.</span> About Me</h2>
-      <div class="about-grid">
-        <div class="about-image-wrapper">
-          <div class="about-image-placeholder">
-            <img src="images/headshot.jpg" alt="Mahi Rahman headshot" class="about-photo">
-          </div>
-          <div class="about-image-border"></div>
-        </div>
-        <div class="about-text">
-          <p>
-            I'm Mahi Rahman, an Electrical Engineering student at the Georgia Institute of Technology (class of 2028),
-            where I transferred in from Georgia Gwinnett College with a 3.90 GPA.
-            Born and raised in Atlanta, Georgia, I grew up surrounded by one of the fastest-growing tech ecosystems
-            in the Southeast. The city's vibrant innovation scene, from the startups along the Atlanta Tech Village
-            corridor to the engineering powerhouses headquartered nearby, sparked my curiosity early and set me on
-            the path toward engineering.
-          </p>
-          <p>
-            What drives me is a genuine passion for building things that work in the real world. Whether it's wiring
-            up a microcontroller-based monitoring system, designing a 3D-printed enclosure for embedded electronics,
-            or getting a large language model to run on a tiny ESP32, I'm happiest when I'm turning an idea into
-            something tangible. I take deep interest in my work and I'm always looking for the next thing to learn. That
-            mindset led me to present one of my projects to engineers at Google, an experience that reinforced my belief
-            that the best way to grow is to put your work out there and invite feedback.
-          </p>
-          <p>
-            Outside the lab, you'll find me on a hiking trail exploring the North Georgia mountains or at the gym
-            pushing through a new personal record. I believe that discipline in fitness translates directly into discipline
-            in engineering. Both demand consistency, patience, and a willingness to fail forward. Atlanta's access to both
-            world-class tech and incredible natural landscapes has shaped who I am: someone equally at home debugging
-            firmware and summiting a ridge at sunrise.
-          </p>
-          <p>
-            Right now I'm working part-time at Function Engineering alongside electrical and mechanical engineers,
-            contributing to the Connected and Automated Vehicles subteam on Georgia Tech's EcoCAR team, and running my
-            own modified driver-assist software on a 2020 Toyota Sienna. I'm exploring the intersections of embedded
-            systems, autonomy, circuits, and power systems as I work to find where I can make the greatest impact. My goal
-            is to become an industry engineer at the forefront of hardware innovation, designing the systems that power
-            the next generation of technology.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SKILLS SECTION ===== -->
-  <section id="skills" class="section section-alt">
-    <div class="container">
-      <h2 class="section-title"><span class="section-number">02.</span> Skills & Interests</h2>
-      <div class="skills-grid">
-        <div class="skill-card" data-tilt>
-          <div class="skill-icon">
-            <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="14" width="32" height="20" rx="3" stroke="currentColor" stroke-width="2"/><path d="M14 20l4 4-4 4M22 28h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Embedded Systems</h3>
-          <p>Firmware development in C/C++ on microcontrollers including ESP32, Arduino, and STM32 platforms.</p>
-        </div>
-        <div class="skill-card" data-tilt>
-          <div class="skill-icon">
-            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2"/><path d="M24 10v4M24 34v4M10 24h4M34 24h4M14 14l3 3M31 31l3 3M14 34l3-3M31 17l3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Circuit Design</h3>
-          <p>Analog and digital circuit design, prototyping, PCB layout, and hands-on soldering and testing.</p>
-        </div>
-        <div class="skill-card" data-tilt>
-          <div class="skill-icon">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M8 38V20l16-10 16 10v18" stroke="currentColor" stroke-width="2"/><path d="M18 38V28h12v10" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="20" r="3" stroke="currentColor" stroke-width="2"/></svg>
-          </div>
-          <h3>Power Systems</h3>
-          <p>Fundamentals of power electronics, energy conversion, and electrical power distribution systems.</p>
-        </div>
-        <div class="skill-card" data-tilt>
-          <div class="skill-icon">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M16 34l-6 6M32 34l6 6M24 8v6M17 28a7 7 0 1114 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="16" y="28" width="16" height="6" rx="2" stroke="currentColor" stroke-width="2"/></svg>
-          </div>
-          <h3>Robotics</h3>
-          <p>Sensor integration, actuator control, and system-level design for autonomous and semi-autonomous robots.</p>
-        </div>
-        <div class="skill-card" data-tilt>
-          <div class="skill-icon">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M12 12h10v10H12zM26 12h10v10H26zM12 26h10v10H12zM26 26h10v10H26z" stroke="currentColor" stroke-width="2"/><path d="M22 17h4M17 22v4M31 22v4M22 31h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Semiconductors</h3>
-          <p>Interest in VLSI design, semiconductor physics, and the fabrication processes that drive modern computing.</p>
-        </div>
-        <div class="skill-card" data-tilt>
-          <div class="skill-icon">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M10 38l8-12 6 6 8-14 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="10" width="32" height="28" rx="3" stroke="currentColor" stroke-width="2"/></svg>
-          </div>
-          <h3>Programming</h3>
-          <p>Working proficiency in Python, C/C++, JavaScript, and TypeScript, from firmware to vision pipelines to web.</p>
-        </div>
-        <div class="skill-card" data-tilt>
-          <div class="skill-icon">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M6 32l3-9a4 4 0 013.7-2.6h22.6A4 4 0 0139 23l3 9v5h-5v-3H11v3H6v-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="30" r="2" fill="currentColor"/><circle cx="33" cy="30" r="2" fill="currentColor"/><path d="M16 14c5-4 11-4 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Autonomous Vehicles</h3>
-          <p>Driver-assist software with Sunnypilot/openpilot, CAN bus and OBD-II diagnostics, and vehicle control tuning on a real car.</p>
-        </div>
-        <div class="skill-card" data-tilt>
-          <div class="skill-icon">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="2"/></svg>
-          </div>
-          <h3>Computer Vision</h3>
-          <p>Object detection pipelines with YOLO and OpenCV, plus edge AI that runs on microcontrollers without the cloud.</p>
-        </div>
-      </div>
-      <div class="skills-tools">
-        <h3>Tools & Technologies</h3>
-        <div class="tools-ticker">
-          <div class="tools-track">
-            <span class="tool-tag">Python</span>
-            <span class="tool-tag">C/C++</span>
-            <span class="tool-tag">Embedded C</span>
-            <span class="tool-tag">JavaScript</span>
-            <span class="tool-tag">TypeScript</span>
-            <span class="tool-tag">ESP32</span>
-            <span class="tool-tag">Arduino</span>
-            <span class="tool-tag">Raspberry Pi</span>
-            <span class="tool-tag">Altium Designer</span>
-            <span class="tool-tag">Fusion 360</span>
-            <span class="tool-tag">Sunnypilot / openpilot</span>
-            <span class="tool-tag">CAN bus</span>
-            <span class="tool-tag">OBD-II</span>
-            <span class="tool-tag">I2C / SPI / UART</span>
-            <span class="tool-tag">OpenCV</span>
-            <span class="tool-tag">YOLO</span>
-            <span class="tool-tag">3D Printing</span>
-            <span class="tool-tag">CNC & Laser Cutting</span>
-            <span class="tool-tag">Soldering</span>
-            <span class="tool-tag">Git/GitHub</span>
-            <span class="tool-tag">Oscilloscope</span>
-            <span class="tool-tag">Multimeter</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== PROJECTS SECTION ===== -->
-  <section id="projects" class="section">
-    <div class="container">
-      <h2 class="section-title"><span class="section-number">03.</span> Projects</h2>
-      <p class="section-subtitle">A selection of hands-on engineering projects I've built. This section will grow throughout my time at Georgia Tech.</p>
-
-      <div class="filter-bar" id="projectFilters" role="group" aria-label="Filter projects">
-        <button class="filter-chip active" data-filter="all">All</button>
-        <button class="filter-chip" data-filter="auto">Autonomy &amp; Vehicles</button>
-        <button class="filter-chip" data-filter="embedded">Embedded</button>
-        <button class="filter-chip" data-filter="ai">AI / Vision</button>
-        <button class="filter-chip" data-filter="hardware">PCB &amp; Hardware</button>
-      </div>
-
-      <!-- Interactive demo -->
-      <div class="demo-panel" id="laneDemo">
-        <div class="demo-head">
-          <span class="demo-kicker">Try it</span>
-          <h3>Lane-change check, simplified</h3>
-          <p>My side-camera project labels each detected vehicle <strong>safe</strong>, <strong>caution</strong>, or <strong>unsafe</strong> for a lane change using distance and closing speed. Drag the sliders to see the idea.</p>
-        </div>
-        <div class="demo-body">
-          <svg class="demo-scene" id="demoScene" viewBox="0 0 640 220" role="img" aria-label="Top-down view of a car and a vehicle approaching in the next lane">
-            <rect x="0" y="30" width="640" height="160" rx="10" class="demo-road"/>
-            <line x1="0" y1="110" x2="640" y2="110" class="demo-lane"/>
-            <!-- ego car (lower lane) -->
-            <g transform="translate(470 150)">
-              <rect x="-34" y="-15" width="68" height="30" rx="9" class="demo-ego"/>
-              <rect x="6" y="-10" width="18" height="20" rx="4" class="demo-glass"/>
-              <text x="0" y="5" text-anchor="middle" class="demo-car-label">ME</text>
-            </g>
-            <!-- other car (upper lane) -->
-            <g id="demoOther" transform="translate(300 70)">
-              <rect id="demoBox" x="-42" y="-22" width="84" height="44" rx="8" class="demo-box"/>
-              <rect x="-34" y="-14" width="68" height="28" rx="8" class="demo-other"/>
-              <rect x="6" y="-9" width="16" height="18" rx="4" class="demo-glass"/>
-            </g>
-            <path d="M470 120 L470 100" class="demo-arrow"/>
-          </svg>
-          <div class="demo-controls">
-            <label>Distance behind me <output id="distOut">25 m</output>
-              <input type="range" id="distRange" min="2" max="60" value="25" step="1">
-            </label>
-            <label>Closing speed <output id="spdOut">4 m/s</output>
-              <input type="range" id="spdRange" min="-4" max="14" value="4" step="1">
-            </label>
-            <div class="demo-result" id="demoResult" data-state="safe">
-              <span class="demo-pill" id="demoPill">SAFE</span>
-              <span class="demo-gap" id="demoGap"></span>
-            </div>
-          </div>
-        </div>
-        <p class="demo-note">Illustration only. Demo rules: within 6 m is unsafe, otherwise a time gap under 2.5 s is unsafe and under 5 s is caution. These cut-offs are not my tuned values.</p>
-      </div>
-
-      <div class="projects-grid" id="projectsGrid">
-        <!-- Comma Four Driver-Assist -->
-        <div class="project-card" id="project-comma" data-cat="auto">
-          <div class="project-card-inner">
-            <div class="project-card-front">
-              <div class="project-image-placeholder art">
-                <img src="images/comma-four.svg" alt="Concept diagram of lane centering on a road" data-full="images/comma-four.svg">
-                <span class="badge-live">Ongoing</span>
-              </div>
-              <div class="project-info">
-                <span class="project-tag">Autonomy</span>
-                <span class="project-tag">Python</span>
-                <span class="project-tag">CAN</span>
-                <h3>Comma Four Driver-Assist on a 2020 Sienna</h3>
-                <p class="project-date">Fall 2026 | Personal Project</p>
-                <p class="project-hint">Click to read more</p>
-              </div>
-            </div>
-            <div class="project-card-back">
-              <h3>Comma Four Driver-Assist on a 2020 Sienna</h3>
-              <div class="project-details">
-                <h4>Overview</h4>
-                <p>
-                  I installed a Comma Four, an add-on device that provides lane centering and adaptive cruise,
-                  on my 2020 Toyota Sienna, and I run my own modified fork of Sunnypilot, the open-source driving
-                  software behind it. It's a driver-assist system I can read, change, and test on a real car.
-                </p>
-                <h4>What I've done so far</h4>
-                <p>
-                  I adjusted lateral (steering) control settings in the Python code and tested the changes while
-                  driving. I also debugged why the car stopped being recognized when the factory DSU was unplugged,
-                  which is a step toward full longitudinal (speed) control.
-                </p>
-                <h4>Bench research</h4>
-                <p>
-                  Alongside the car work, I'm researching a Sienna electric power steering unit on the bench to
-                  understand how its firmware limits torque commands.
-                </p>
-                <h4>Why it's interesting</h4>
-                <p>
-                  Working on a real vehicle ties together CAN messaging, control tuning, and debugging a system
-                  you can't simply reset. It builds directly on my automotive technician background and feeds
-                  into my lane-change classifier project.
-                </p>
-              </div>
-              <p class="project-hint">Click to go back</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Lane-Change Safety Classifier -->
-        <div class="project-card" id="project-lane" data-cat="auto ai">
-          <div class="project-card-inner">
-            <div class="project-card-front">
-              <div class="project-image-placeholder art">
-                <img src="images/lane-classifier.svg" alt="Concept diagram of vehicles labelled safe, caution, unsafe" data-full="images/lane-classifier.svg">
-                <span class="badge-live">In progress</span>
-              </div>
-              <div class="project-info">
-                <span class="project-tag">Computer Vision</span>
-                <span class="project-tag">YOLO</span>
-                <span class="project-tag">OpenCV</span>
-                <h3>Vehicle Lane-Change Safety Classifier</h3>
-                <p class="project-date">Fall 2026 | Personal Project</p>
-                <p class="project-hint">Click to read more</p>
-              </div>
-            </div>
-            <div class="project-card-back">
-              <h3>Vehicle Lane-Change Safety Classifier</h3>
-              <div class="project-details">
-                <h4>Overview</h4>
-                <p>
-                  I'm building a side-facing camera pipeline that detects vehicles with a YOLO object detection
-                  model and labels each one safe, caution, or unsafe for a lane change.
-                </p>
-                <h4>How it works</h4>
-                <p>
-                  Classification uses estimated distance and closing speed against tuned thresholds. The output is
-                  designed to feed a custom message into Comma Four Sunnypilot on my 2020 Toyota Sienna, so the
-                  driver-assist system can reason about the lane next to the car.
-                </p>
-                <h4>Stack</h4>
-                <p>Python, OpenCV, and YOLO. The detection model work is still in progress.</p>
-              </div>
-              <p class="project-hint">Click to go back</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 1: Soil Moisture -->
-        <div class="project-card" id="project-soil" data-cat="embedded">
-          <div class="project-card-inner">
-            <div class="project-card-front">
-              <div class="project-image-placeholder">
-                <img src="images/soilmoisture.jpg" alt="Soil Moisture Monitoring System" data-full="images/soilmoisture.jpg">
-                <button class="expand-btn" data-img="images/soilmoisture.jpg" aria-label="View full image">
-                  <svg viewBox="0 0 20 20" fill="none"><path d="M3 3h5M3 3v5M17 3h-5M17 3v5M3 17h5M3 17v-5M17 17h-5M17 17v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </button>
-              </div>
-              <div class="project-info">
-                <span class="project-tag">Embedded Systems</span>
-                <span class="project-tag">Instrumentation</span>
-                <h3>Soil Moisture Monitoring System</h3>
-                <p class="project-date">Fall 2024 | Independent Project</p>
-                <p class="project-hint">Click to read more</p>
-              </div>
-            </div>
-            <div class="project-card-back">
-              <h3>Soil Moisture Monitoring System</h3>
-              <div class="project-details">
-                <h4>Overview</h4>
-                <p>
-                  This independent project focused on designing and building a complete microcontroller-based system
-                  for acquiring and processing soil moisture data in real time. The motivation came from wanting to
-                  understand how embedded sensors can be used to automate environmental monitoring, a field with
-                  growing applications in precision agriculture, smart greenhouses, and sustainable land management.
-                  The project combined embedded firmware development, analog sensor calibration, serial data logging,
-                  and mechanical enclosure design into a single, field-ready monitoring solution.
-                </p>
-                <h4>Technical Approach</h4>
-                <p>
-                  The system is built around an ESP32 microcontroller paired with a capacitive soil moisture sensor.
-                  I chose a capacitive sensor over a resistive one because capacitive sensors are more durable and
-                  less prone to corrosion over time, making them better suited for long-term outdoor deployment.
-                  The firmware, written in embedded C/C++, samples the sensor's analog output at configurable intervals
-                  and converts raw ADC readings into calibrated moisture percentages using polynomial calibration
-                  constants derived from controlled test measurements.
-                </p>
-                <p>
-                  A threshold-based alert system was implemented so that the device can flag when soil moisture levels
-                  drop below or rise above user-defined bounds. These alerts are output over serial and could easily
-                  be extended to trigger an LED, buzzer, or wireless notification in a future iteration. Data is
-                  continuously logged over the serial interface, allowing readings to be captured on a connected
-                  computer for trend analysis and visualization.
-                </p>
-                <h4>Mechanical Design</h4>
-                <p>
-                  To make the system practical for real-world use, I designed a custom 3D-printed enclosure in
-                  Fusion 360. The enclosure protects the microcontroller and wiring from moisture, dirt, and
-                  physical damage while keeping the sensor probe exposed for consistent ground contact. I went
-                  through multiple design iterations, adjusting wall thickness, cable routing channels, and
-                  ventilation slots to balance protection with accessibility for maintenance and reprogramming.
-                </p>
-                <h4>Results and Impact</h4>
-                <p>
-                  The final system reliably monitors soil conditions and outputs data that can inform irrigation
-                  decisions. Testing showed consistent and repeatable readings across different soil types when
-                  properly calibrated. I validated the system by comparing its output against a commercial soil
-                  moisture meter and found that my calibrated readings fell within an acceptable margin of error
-                  for agricultural monitoring purposes.
-                </p>
-                <p>
-                  This project deepened my understanding of the full embedded development cycle, from breadboard
-                  prototyping and firmware debugging to physical enclosure fabrication and field testing. It also
-                  introduced me to the challenges of designing electronics for outdoor environments, where
-                  temperature swings, moisture ingress, and physical wear all affect system longevity. The skills
-                  I built here, including sensor interfacing, signal conditioning, and iterative hardware design,
-                  are directly applicable to industrial IoT, environmental monitoring, and any domain where
-                  physical-world data needs to be captured and processed by embedded electronics.
-                  Looking ahead, I plan to extend this project with wireless data transmission using the ESP32's
-                  built-in Bluetooth or Wi-Fi capabilities, enabling remote monitoring through a web dashboard
-                  or mobile application. This would transform the system from a local data logger into a true
-                  connected IoT device.
-                </p>
-              </div>
-              <p class="project-hint">Click to go back</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2: ESP32 LLM -->
-        <div class="project-card" id="project-llm" data-cat="ai embedded">
-          <div class="project-card-inner">
-            <div class="project-card-front">
-              <div class="project-image-placeholder">
-                <img src="images/esp32-llm.jpg" alt="LLM on ESP32" data-full="images/esp32-llm.jpg">
-                <button class="expand-btn" data-img="images/esp32-llm.jpg" aria-label="View full image">
-                  <svg viewBox="0 0 20 20" fill="none"><path d="M3 3h5M3 3v5M17 3h-5M17 3v5M3 17h5M3 17v-5M17 17h-5M17 17v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </button>
-              </div>
-              <div class="project-info">
-                <span class="project-tag">AI / ML</span>
-                <span class="project-tag">Embedded Systems</span>
-                <h3>LLM on ESP32</h3>
-                <p class="project-date">Personal Project</p>
-                <p class="project-hint">Click to read more</p>
-              </div>
-            </div>
-            <div class="project-card-back">
-              <h3>LLM on ESP32</h3>
-              <div class="project-details">
-                <h4>Overview</h4>
-                <p>
-                  This project explored the frontier of edge AI by attempting to run a large language model on an
-                  ESP32 microcontroller, a device with just a few hundred kilobytes of usable RAM. The goal was
-                  to investigate how far natural language processing can be pushed on resource-constrained hardware
-                  without relying on cloud connectivity. This sits at the intersection of two rapidly converging
-                  fields: artificial intelligence and embedded systems.
-                </p>
-                <h4>Technical Approach</h4>
-                <p>
-                  Running any form of language model on a microcontroller requires aggressive optimization at every
-                  level of the stack. I researched and experimented with model quantization techniques, which reduce
-                  the precision of model weights from 32-bit floating point down to 8-bit or even 4-bit integers.
-                  This dramatically shrinks memory requirements while preserving a usable level of output quality.
-                  I also explored model pruning, which removes less important connections in the neural network to
-                  further reduce the computational footprint.
-                </p>
-                <p>
-                  On the firmware side, I optimized the inference pipeline to minimize memory allocation overhead
-                  and reduce latency between token generations. The ESP32's dual-core architecture was leveraged
-                  to separate the inference computation from the I/O handling, ensuring that the device remained
-                  responsive during generation. Memory management was a constant challenge, requiring careful use
-                  of heap allocation and buffer reuse to avoid fragmentation on a system with no virtual memory.
-                </p>
-                <h4>Challenges and Learning</h4>
-                <p>
-                  The biggest challenge was balancing model capability against hardware limitations. A more capable
-                  model produces better output but requires more memory and processing time than the ESP32 can
-                  comfortably provide. Finding the sweet spot required extensive experimentation with different model
-                  architectures, quantization levels, and context window sizes. Debugging was also more difficult
-                  than typical software development because errors often manifested as subtle memory corruption
-                  rather than clean error messages.
-                </p>
-                <h4>Results and Impact</h4>
-                <p>
-                  The project successfully demonstrated that meaningful text generation can happen locally on a
-                  microcontroller, even if the output quality and speed do not match cloud-hosted models. Working
-                  within these severe hardware limitations taught me more about efficient computing, memory management,
-                  and optimization than any textbook could. It reinforced my belief that the future of AI is not
-                  exclusively in the cloud. There is a growing need for on-device intelligence in applications where
-                  latency, privacy, or connectivity constraints make cloud-based solutions impractical, and this
-                  project gave me hands-on experience with the engineering tradeoffs involved. It also
-                  sharpened my C/C++ skills in ways that conventional software projects do not, since every byte
-                  of memory and every CPU cycle matters when you are working at the hardware level. The debugging
-                  process alone, using serial output, logic analyzers, and memory profiling tools, taught me
-                  systematic approaches to diagnosing problems that I continue to apply in all of my embedded work.
-                  As edge AI continues to mature, I believe the ability to deploy models on low-cost, low-power
-                  hardware will become a critical skill for engineers working in consumer electronics, wearables,
-                  and autonomous systems.
-                </p>
-              </div>
-              <p class="project-hint">Click to go back</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 4: Introductory PCB Design -->
-        <div class="project-card" id="project-pcb" data-cat="hardware">
-          <div class="project-card-inner">
-            <div class="project-card-front">
-              <div class="project-image-placeholder">
-                <img src="images/LayerView.png" alt="Altium Designer — routed PCB layout" data-full="images/LayerView.png">
-                <button class="expand-btn" data-img="images/LayerView.png" aria-label="View full image">
-                  <svg viewBox="0 0 20 20" fill="none"><path d="M3 3h5M3 3v5M17 3h-5M17 3v5M3 17h5M3 17v-5M17 17h-5M17 17v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </button>
-              </div>
-              <div class="project-info">
-                <span class="project-tag">PCB Design</span>
-                <span class="project-tag">EDA Tools</span>
-                <h3>Introductory PCB Design in Altium Designer</h3>
-                <p class="project-date">Spring 2025 | ECE 1100 Discovery Project</p>
-                <p class="project-hint">Click to read more</p>
-              </div>
-            </div>
-            <div class="project-card-back">
-              <h3>Introductory PCB Design in Altium Designer</h3>
-              <div class="project-details">
-                <h4>Overview</h4>
-                <p>
-                  For my ECE 1100 Discovery Project, I designed a complete PCB from scratch using Altium Designer,
-                  one of the industry-standard EDA tools used by professional hardware engineers. Starting with no
-                  prior PCB design experience, I worked through the full professional workflow: schematic capture,
-                  component sourcing via Manufacturer Part Search, footprint assignment, and interactive trace routing
-                  on a two-layer board. The circuit itself is intentionally minimal — a three-component series LED
-                  circuit with a CR2032 coin cell (BT1), a 330&Omega; current-limiting resistor (R1), and an LED (D1)
-                  — keeping the focus squarely on learning the tool and understanding the process.
-                </p>
-                <div class="project-img-strip">
-                  <figure>
-                    <img src="images/SchematicView.png" alt="Altium Designer schematic capture" data-full="images/SchematicView.png">
-                    <figcaption>Schematic Capture</figcaption>
-                  </figure>
-                  <figure>
-                    <img src="images/LayerView.png" alt="Altium Designer 2D PCB layout with routed traces" data-full="images/LayerView.png">
-                    <figcaption>PCB Layout &amp; Routing</figcaption>
-                  </figure>
-                  <figure>
-                    <img src="images/3dView.png" alt="Altium Designer 3D PCB render" data-full="images/3dView.png">
-                    <figcaption>3D Board View</figcaption>
-                  </figure>
-                </div>
-                <h4>Design Workflow</h4>
-                <p>
-                  The project followed the same schematic-to-PCB pipeline used in real hardware development. In the
-                  schematic editor I placed components, wired nets, and assigned designators. Rather than relying on
-                  local library files, I sourced every component through Altium's online Manufacturer Part Search,
-                  which pulls verified footprints directly from manufacturer data — the same approach used in industry
-                  to avoid footprint errors before fabrication. After validating the schematic, I pushed the design to
-                  the PCB editor via an Engineering Change Order (ECO), arranged the three components within the board
-                  outline with attention to courtyard clearance and silkscreen labeling, then used the interactive
-                  router to complete all electrical connections on the Top Layer.
-                </p>
-                <h4>Skills Developed</h4>
-                <p>
-                  Working through this project built concrete familiarity with the tools and concepts that hardware
-                  engineers use daily: schematic capture and net assignment, Manufacturer Part Search for sourcing
-                  real components with verified footprints (CR2032, CRCW2010330R resistor, LTST-C230EKT LED),
-                  PCB layer stack awareness (courtyard, silkscreen, copper pour), interactive trace routing,
-                  Design Rule Check (DRC) to catch clearance and connectivity violations, and the ECO workflow
-                  that synchronizes schematic changes to the board. Each of these is a building block that scales
-                  directly to more complex multi-layer designs.
-                </p>
-                <h4>Challenges</h4>
-                <p>
-                  The steepest learning curve was navigating Altium Designer's library system. Altium 26 relies on
-                  online Manufacturer Part Search rather than the legacy local .IntLib files that many tutorials
-                  reference, which required troubleshooting footprint resolution before components could be
-                  successfully transferred to the PCB editor. Working through that discrepancy was itself a valuable
-                  lesson: real EDA tools change between versions, and the ability to read documentation, interpret
-                  error messages, and adapt is as important as knowing the tool itself.
-                </p>
-                <h4>Takeaway</h4>
-                <p>
-                  This project established a foundation in professional PCB design that I intend to build on
-                  throughout my ECE coursework. Understanding the full schematic-to-routed-board pipeline —
-                  even on a simple circuit — makes the leap to multi-layer analog or mixed-signal boards
-                  significantly more approachable. It also reinforced that good hardware engineering begins
-                  long before routing: component selection, footprint accuracy, and design rule validation
-                  upstream are what make a board manufacturable.
-                </p>
-              </div>
-              <p class="project-hint">Click to go back</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3: ESP32 ChatGPT Display -->
-        <div class="project-card" id="project-chatgpt" data-cat="ai embedded">
-          <div class="project-card-inner">
-            <div class="project-card-front">
-              <div class="project-image-placeholder">
-                <img src="images/chatgpt-terminal.jpg" alt="ESP32 ChatGPT Terminal" data-full="images/chatgpt-terminal.jpg">
-                <button class="expand-btn" data-img="images/chatgpt-terminal.jpg" aria-label="View full image">
-                  <svg viewBox="0 0 20 20" fill="none"><path d="M3 3h5M3 3v5M17 3h-5M17 3v5M3 17h5M3 17v-5M17 17h-5M17 17v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </button>
-              </div>
-              <div class="project-info">
-                <span class="project-tag">IoT</span>
-                <span class="project-tag">API Integration</span>
-                <h3>ESP32 ChatGPT Terminal</h3>
-                <p class="project-date">Personal Project</p>
-                <p class="project-hint">Click to read more</p>
-              </div>
-            </div>
-            <div class="project-card-back">
-              <h3>ESP32 ChatGPT Terminal</h3>
-              <div class="project-details">
-                <h4>Overview</h4>
-                <p>
-                  This project involved building a standalone, handheld AI terminal by connecting an ESP32
-                  microcontroller with an integrated display to OpenAI's ChatGPT API over Wi-Fi. The idea was
-                  to create a dedicated, screen-based device that lets a user type a question, send it to the
-                  cloud, and read the AI-generated response directly on the device's display, all without needing
-                  a phone or computer. The project brought together networking, embedded UI design, and firmware
-                  programming into a single cohesive piece of hardware.
-                </p>
-                <h4>Technical Approach</h4>
-                <p>
-                  The core of the system is an ESP32 connected to a small integrated screen. On boot, the device
-                  connects to a configured Wi-Fi network and waits for user input. When a query is submitted, the
-                  firmware establishes a secure HTTPS connection to OpenAI's API endpoint, constructs a properly
-                  formatted JSON request payload, and sends it over the network. Handling HTTPS on a microcontroller
-                  required configuring TLS certificates and managing the handshake process within tight memory
-                  constraints. The API response is received as a JSON object, parsed on-device, and the relevant
-                  text content is extracted for display.
-                </p>
-                <p>
-                  Displaying long responses on a small screen required building a custom text rendering engine.
-                  I implemented word-wrapping logic that breaks text at word boundaries to avoid cutting words
-                  mid-line, a page buffering system that divides long responses into screen-sized pages, and
-                  smooth scrolling controlled by two physical push buttons (up and down). Hardware interrupts
-                  on the button pins ensure that scrolling input is captured instantly, even while the device
-                  is processing or waiting for a network response.
-                </p>
-                <h4>User Experience Design</h4>
-                <p>
-                  Because network requests to the ChatGPT API can take several seconds, I designed the interaction
-                  flow to keep the user informed at every stage. A loading animation plays while the request is
-                  in flight, and responses are displayed incrementally as they are parsed rather than waiting for
-                  the entire response to arrive. This chunked display approach makes the device feel significantly
-                  more responsive. I also added visual indicators for Wi-Fi connection status and error states so
-                  the user always knows what the device is doing.
-                </p>
-                <h4>Results and Impact</h4>
-                <p>
-                  The finished device functions as a self-contained AI assistant that fits in the palm of your
-                  hand. It demonstrates that powerful cloud-based AI services can be made accessible through
-                  minimal, low-cost hardware. The total component cost is under twenty dollars, making it a
-                  compelling proof of concept for applications in education, accessibility, and rapid prototyping
-                  of AI-powered tools. Building this project strengthened my skills in embedded networking, display
-                  driver programming, interrupt-driven input handling, and designing user experiences under the
-                  constraints of limited screen real estate and processing power. It also gave me a deeper
-                  appreciation for how much engineering goes into making technology feel intuitive. Even something
-                  as simple as scrolling through text on a small screen requires careful thought about timing,
-                  debouncing, buffer management, and visual feedback. These are the details that separate a working
-                  prototype from a polished product, and this project pushed me to care about both.
-                </p>
-              </div>
-              <p class="project-hint">Click to go back</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== EXPERIENCE SECTION ===== -->
-  <section id="experience" class="section section-alt">
-    <div class="container">
-      <h2 class="section-title"><span class="section-number">04.</span> Experience</h2>
-      <div class="timeline">
-        <div class="timeline-item" data-aos>
-          <div class="timeline-marker now"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">Oct 2026 &ndash; Present</span>
-            <h3>Part-Time Engineering Employee</h3>
-            <h4>Function Engineering, Inc. &middot; Atlanta, GA</h4>
-            <ul>
-              <li>Work alongside electrical and mechanical engineers on client product development.</li>
-              <li>Building hands-on skills in PCB design, firmware, cable assemblies, and soldering.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="timeline-item" data-aos>
-          <div class="timeline-marker now"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">Fall 2026 &ndash; Present</span>
-            <h3>Connected &amp; Automated Vehicles Subteam</h3>
-            <h4>Georgia Tech EcoCAR EV Challenge (VIP)</h4>
-            <ul>
-              <li>Member of the CAV subteam, working on vehicle electrification and automation.</li>
-              <li>Weekly team meetings and shop nights in a multi-disciplinary engineering team.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="timeline-item" data-aos>
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">May &ndash; Aug 2026</span>
-            <h3>Intern</h3>
-            <h4>Georgia AIM &middot; Russell Innovation Center for Entrepreneurs, Atlanta, GA</h4>
-            <ul>
-              <li>Set up, operated, and maintained robotic arms, CNC equipment, 3D printers, a laser cutter, and drones.</li>
-              <li>Diagnosed and fixed equipment faults on-site across multi-stop deployments with no dedicated shop support.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="timeline-item" data-aos>
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">June &ndash; July 2023</span>
-            <h3>Software Engineer Intern</h3>
-            <h4>Big Leap &middot; Atlanta, GA</h4>
-            <ul>
-              <li>Developed and maintained modular software components, improving code reuse and development efficiency across projects.</li>
-              <li>Collaborated with engineers and designers to refine system architecture and implement frontend features aligned with product requirements.</li>
-              <li>Applied systematic debugging and testing workflows, improving software reliability and long-term maintainability of the codebase.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="timeline-item" data-aos>
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">Feb 2024 &ndash; Sep 2026</span>
-            <h3>Express Technician</h3>
-            <h4>Rick Hendrick Chevrolet</h4>
-            <ul>
-              <li>Diagnosed and serviced 15&ndash;20 vehicles per shift, reading sensor and control-system data to isolate faults.</li>
-              <li>Documented every inspection and outcome for safety compliance and traceability.</li>
-              <li>Developed strong troubleshooting instincts that translate directly to hardware debugging.</li>
-              <li>Strengthened communication skills by explaining technical issues and repair options to customers in clear, non-technical language.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="timeline-item highlight-item" data-aos>
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">Notable Moment</span>
-            <h3>Project Showcase at Google</h3>
-            <h4>Google &middot; Invited Presentation</h4>
-            <p>
-              Presented one of my personal engineering projects to a group of Google engineers. The experience
-              sharpened my ability to communicate complex technical work to a senior audience and gave me invaluable
-              feedback that has shaped how I approach project design and documentation.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CAREER GOALS SECTION ===== -->
-  <section id="goals" class="section">
-    <div class="container">
-      <h2 class="section-title"><span class="section-number">05.</span> Career Goals</h2>
-      <div class="goals-wrapper">
-        <div class="goals-intro">
-          <p>
-            My long-term aspiration is to become an industry engineer at a leading technology or automotive company,
-            organizations like NVIDIA, Tesla, Rivian, or Toyota, where I can design the hardware systems that push the
-            boundaries of computing, electrification, and autonomy. I want to be at the table where the next generation of
-            chips, power electronics, and robotic systems are conceived and built.
-          </p>
-          <p>
-            Getting there requires a deliberate, step-by-step approach. Below is my roadmap, a set of milestones I've
-            mapped out using my ECE coursework, co-curricular opportunities at Georgia Tech, and industry insights gathered
-            through networking and my internship experiences.
-          </p>
-        </div>
-
-        <div class="goals-roadmap">
-          <div class="roadmap-step" data-step="1">
-            <div class="step-icon">
-              <svg viewBox="0 0 40 40" fill="none"><rect x="6" y="10" width="28" height="20" rx="3" stroke="currentColor" stroke-width="2"/><path d="M12 18h16M12 22h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <div class="step-content">
-              <h3>Build a Strong Technical Foundation</h3>
-              <span class="step-timeline">Now &ndash; Spring 2028</span>
-              <p>
-                Complete core ECE coursework in circuit analysis, semiconductor devices, power electronics, and signals
-                and systems. Pursue advanced electives in VLSI design and embedded systems to develop specialized depth
-                in hardware engineering. Maintain strong academic performance while actively connecting theory to hands-on projects.
-              </p>
-            </div>
-          </div>
-
-          <div class="roadmap-step" data-step="2">
-            <div class="step-icon">
-              <svg viewBox="0 0 40 40" fill="none"><path d="M20 6v28M6 20h28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <div class="step-content">
-              <h3>Gain Industry Experience Through Internships</h3>
-              <span class="step-timeline">Summer 2027 &ndash; Summer 2028</span>
-              <p>
-                Secure internships or co-op positions at semiconductor, automotive, or robotics companies, targeting
-                organizations like NVIDIA, Tesla, Rivian, or Toyota. Focus on roles involving hardware design, embedded
-                systems, or power electronics to gain real-world engineering experience and build a professional network
-                in the industry.
-              </p>
-            </div>
-          </div>
-
-          <div class="roadmap-step" data-step="3">
-            <div class="step-icon">
-              <svg viewBox="0 0 40 40" fill="none"><path d="M10 30l6-8 5 4 9-14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="8" width="28" height="24" rx="3" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <div class="step-content">
-              <h3>Engage in Undergraduate Research & Vertically Integrated Projects</h3>
-              <span class="step-timeline">Fall 2026 &ndash; Graduation</span>
-              <p>
-                Join a research lab at Georgia Tech focused on power systems, robotics, or semiconductor devices. Contribute
-                to publishable work and gain exposure to cutting-edge methods that go beyond the classroom. Research experience
-                strengthens both technical depth and the ability to think critically about open-ended problems. These are skills that
-                distinguish strong industry engineers.
-              </p>
-            </div>
-          </div>
-
-          <div class="roadmap-step" data-step="4">
-            <div class="step-icon">
-              <svg viewBox="0 0 40 40" fill="none"><path d="M12 28V16l8-6 8 6v12" stroke="currentColor" stroke-width="2"/><path d="M17 28v-6h6v6" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <div class="step-content">
-              <h3>Develop Professional Presence & Network</h3>
-              <span class="step-timeline">Ongoing</span>
-              <p>
-                Continue building this ePortfolio as a living record of my growth. Attend career fairs, IEEE events, and
-                industry conferences. Leverage LinkedIn and GitHub to share projects and connect with professionals in
-                target fields. The Google showcase taught me that visibility matters. Putting your work in front of the
-                right people opens doors that applications alone cannot.
-              </p>
-            </div>
-          </div>
-
-          <div class="roadmap-step" data-step="5">
-            <div class="step-icon">
-              <svg viewBox="0 0 40 40" fill="none"><polygon points="20,6 24,16 34,16 26,22 28,32 20,26 12,32 14,22 6,16 16,16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-            </div>
-            <div class="step-content">
-              <h3>Launch My Career as an Industry Engineer</h3>
-              <span class="step-timeline">Post-Graduation &middot; 2028+</span>
-              <p>
-                Secure a full-time hardware engineering role at a top-tier technology or automotive company. Contribute to
-                the design and development of next-generation semiconductors, power systems, or robotic platforms. Long-term,
-                I aim to grow into a senior technical role where I can lead projects, mentor junior engineers, and drive
-                innovation at scale.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== RESUME SECTION ===== -->
-  <section id="resume" class="section section-alt">
-    <div class="container">
-      <h2 class="section-title"><span class="section-number">06.</span> Resume</h2>
-      <div class="resume-wrapper">
-        <div class="resume-preview">
-          <iframe src="Mahi_Rahman_Resume_.pdf" class="resume-embed" title="Mahi Rahman Resume"></iframe>
-        </div>
-        <div class="resume-actions">
-          <a href="Mahi_Rahman_Resume_.pdf" target="_blank" class="btn btn-primary">View Full Resume</a>
-          <a href="Mahi_Rahman_Resume_.pdf" download class="btn btn-outline">Download PDF</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CONTACT SECTION ===== -->
-  <section id="contact" class="section">
-    <div class="container">
-      <h2 class="section-title"><span class="section-number">07.</span> Get in Touch</h2>
-      <div class="contact-wrapper">
-        <p class="contact-text">
-          I'm always open to connecting with fellow engineers, recruiters, and anyone passionate about technology.
-          Whether you have an opportunity, a question, or just want to talk circuits, don't hesitate to reach out.
+  <main id="top">
+    <section class="intro">
+      <div>
+        <h1>I’m Mahi, an electrical engineering student at Georgia Tech.</h1>
+        <p class="lede">I build embedded hardware, and I run my own fork of Sunnypilot on my 2020 Toyota Sienna.</p>
+        <p>I work part-time at Function Engineering and I’m on the automated vehicles subteam of Georgia Tech’s EcoCAR team. I expect to graduate in May 2028.</p>
+        <p>I’m looking for a <strong>summer 2027 internship or co-op</strong> in embedded systems, hardware or vehicle autonomy.</p>
+        <p class="links">
+          <a href="mailto:mrahman370@gatech.edu">mrahman370@gatech.edu</a>
+          <a href="https://github.com/mahioi">GitHub</a>
+          <a href="https://www.linkedin.com/in/mahi-rahman1">LinkedIn</a>
         </p>
-        <div class="contact-links">
-          <a href="https://www.linkedin.com/in/mahi-rahman1" target="_blank" rel="noopener" class="contact-card">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            <span>LinkedIn</span>
-          </a>
-          <a href="https://github.com/mahioi" target="_blank" rel="noopener" class="contact-card">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            <span>GitHub</span>
-          </a>
-          <a href="mailto:mrahman370@gatech.edu" class="contact-card">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            <span>Email</span>
-          </a>
+      </div>
+      <figure>
+        <img src="images/bench.jpg" width="896" height="1182" alt="A workbench with an ESP32, a small OLED screen and push buttons wired on a breadboard, next to a soldering station and a bench power supply" fetchpriority="high">
+        <figcaption>My bench, with the <a href="#chatgpt-terminal">ESP32 ChatGPT terminal</a> on it.</figcaption>
+      </figure>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article id="sienna">
+        <div class="text">
+          <h3>Driver-assist on my own Sienna</h3>
+          <p class="when">Fall 2026, in progress</p>
+          <p>I installed a Comma Four, an add-on that provides lane centering and adaptive cruise, on my 2020 Toyota Sienna. It runs my modified fork of Sunnypilot, the open-source driving software, so I can read the code, change it and test it on a real car.</p>
+          <p>So far I’ve adjusted the steering control settings in the Python code and tested the changes while driving. I also debugged why the car stopped being recognized when its factory driving support unit (DSU) was unplugged.</p>
+        </div>
+        <table>
+          <caption>Where each part stands</caption>
+          <thead><tr><th scope="col">Part</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Steering</th><td>Lane centering runs on the car. I’m tuning the lateral control settings.</td></tr>
+            <tr><th scope="row">Speed</th><td>Not done yet. Getting the car recognized with the DSU unplugged is a step toward full longitudinal control.</td></tr>
+            <tr><th scope="row">Power steering unit</th><td>On the bench. I’m researching how a Sienna unit’s firmware limits torque commands.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article id="lane-change">
+        <div class="text">
+          <h3>Lane-change safety classifier</h3>
+          <p class="when">Fall 2026, in progress</p>
+          <p>A side-facing camera pipeline that finds vehicles with a YOLO detector, estimates their distance and closing speed, and labels each one safe, caution or unsafe for a lane change.</p>
+          <p>The label is meant to feed a custom message into Sunnypilot on the Sienna. I’m writing it in Python with OpenCV, and I’m still working on the detection model.</p>
+        </div>
+        <div class="demo" id="demo">
+          <svg viewBox="0 0 600 170" role="img" aria-label="Top view of two lanes. My car is in the lower lane and another vehicle is behind it in the upper lane.">
+            <rect class="road" width="600" height="170"/>
+            <path class="edge" d="M0 12H600M0 158H600"/>
+            <path class="dash" d="M0 85H600"/>
+            <line class="gap" id="gapLine" x1="0" x2="480" y1="49" y2="49"/>
+            <g id="other"><rect class="car" x="-64" y="33" width="64" height="32" rx="8"/><rect class="glass" x="-24" y="37" width="10" height="24" rx="2"/></g>
+            <g><rect class="ego" x="480" y="105" width="64" height="32" rx="8"/><rect class="glass" x="520" y="109" width="10" height="24" rx="2"/></g>
+          </svg>
+          <p class="verdict" aria-live="polite"><strong id="label">Caution</strong> <span id="why"></span></p>
+          <label for="dist">Distance behind me <output id="distOut" for="dist"></output></label>
+          <input id="dist" type="range" min="2" max="60" value="28">
+          <label for="speed">Closing speed <output id="speedOut" for="speed"></output></label>
+          <input id="speed" type="range" min="-5" max="20" value="8">
+          <p class="note">This shows the idea only. The thresholds here are placeholders, not the tuned ones.</p>
+        </div>
+      </article>
+
+      <article id="esp32-llm">
+        <div class="text">
+          <h3>A language model running on an ESP32-S3</h3>
+          <p class="when">Spring 2025</p>
+          <p>I got a small TinyLlama model generating text entirely on a microcontroller, with no cloud connection. You type a prompt and the chip writes the response itself.</p>
+          <p>It uses the llama.c framework, compiled and flashed through ESP-IDF. Memory was the constraint throughout: a bigger model writes better text but doesn’t fit, and mistakes tended to show up as quiet memory corruption instead of a clear error.</p>
+          <dl>
+            <div class="key"><dt>Speed</dt><dd>~19 tokens/s</dd></div>
+            <div><dt>Model</dt><dd>260K parameters</dd></div>
+            <div><dt>Board</dt><dd>Waveshare ESP32-S3</dd></div>
+            <div><dt>Memory</dt><dd>2 MB PSRAM, 4 MB flash</dd></div>
+            <div><dt>Clocks</dt><dd>CPU 240 MHz, PSRAM 80 MHz</dd></div>
+          </dl>
+        </div>
+        <figure>
+          <img src="images/esp32-llm-bench.jpg" width="1200" height="1064" loading="lazy" alt="An ESP32-S3 board and a small OLED display on a breadboard, held in front of a monitor showing the ESP-IDF configuration menu">
+          <figcaption>The board on a breadboard, with ESP-IDF’s flash settings on the monitor behind it.</figcaption>
+        </figure>
+      </article>
+
+      <article id="chatgpt-terminal">
+        <div class="text">
+          <h3>ESP32 ChatGPT terminal</h3>
+          <p class="when">Personal project</p>
+          <p>A handheld device that sends a question to OpenAI’s API over Wi-Fi and shows the answer on its own screen, without a phone or computer. The parts cost under $20.</p>
+          <p>The ESP32 makes the HTTPS request and parses the JSON reply itself, so the TLS handshake has to fit in very little memory. Long answers needed their own text renderer: it wraps at word boundaries, splits the reply into pages, and scrolls with two buttons. The buttons use hardware interrupts so a press still registers during a network request.</p>
+        </div>
+        <figure>
+          <img src="images/terminal-closeup.jpg" width="466" height="346" loading="lazy" alt="Close-up of the ESP32, the OLED screen reading Ready, and two push buttons">
+          <figcaption>Ready for a question. The two buttons scroll the answer.</figcaption>
+        </figure>
+      </article>
+
+      <article id="soil-moisture">
+        <div class="text">
+          <h3>Soil moisture monitor</h3>
+          <p class="when">Fall 2024</p>
+          <p>A microcontroller reads a capacitive soil sensor, converts the raw reading to a moisture percentage, and raises an alert when it crosses a limit you set. Readings are logged over serial.</p>
+          <p>I chose a capacitive sensor over a resistive one because it corrodes less in the ground. The calibration constants come from my own test measurements, and I compared the results against a commercial moisture meter.</p>
+          <p>I designed the enclosure in Fusion 360 and 3D-printed it, going through several versions to get the wall thickness, cable routing and vents right while leaving the probe exposed.</p>
+        </div>
+        <figure>
+          <img src="images/soil-moisture.jpg" width="1200" height="1927" loading="lazy" alt="A breadboard with a blue character LCD and a lit red LED, wired to a capacitive soil moisture sensor">
+          <figcaption>The circuit on a breadboard. The soil sensor is at the bottom right.</figcaption>
+        </figure>
+      </article>
+
+      <article id="pcb" class="wide">
+        <div class="text">
+          <h3>First PCB in Altium Designer</h3>
+          <p class="when">Spring 2025</p>
+          <p>A coin cell, a 330&nbsp;Ω resistor and an LED. I kept the circuit this simple on purpose so I could learn the full process: schematic, sourced parts with real footprints, placement, routing and design rule checks.</p>
+          <p>The hard part was the libraries. Many tutorials use local library files, but Altium 26 pulls parts from its online search, so I had to sort out the footprints before anything would transfer to the board.</p>
+        </div>
+        <div class="steps">
+          <figure>
+            <a href="images/pcb-schematic.png"><img src="images/pcb-schematic.png" width="509" height="413" loading="lazy" alt="Schematic of a CR2032 cell, resistor R1 and LED D1 in series"></a>
+            <figcaption>Schematic</figcaption>
+          </figure>
+          <figure>
+            <a href="images/pcb-layout.png"><img src="images/pcb-layout.png" width="703" height="356" loading="lazy" alt="Board layout with red traces joining the battery, LED and resistor"></a>
+            <figcaption>Layout, routed on the top layer</figcaption>
+          </figure>
+          <figure>
+            <a href="images/pcb-3d.png"><img src="images/pcb-3d.png" width="648" height="382" loading="lazy" alt="3D render of the green board with the battery, LED and resistor in place"></a>
+            <figcaption>3D view</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <ol class="jobs">
+        <li>
+          <p class="when">Oct 2026 to now</p>
+          <div><h3>Function Engineering</h3><p class="role">Part-time engineering employee, Atlanta</p>
+          <p>I work with electrical and mechanical engineers on client products, building skills in PCB design, firmware, cable assemblies and soldering.</p></div>
+        </li>
+        <li>
+          <p class="when">Fall 2026 to now</p>
+          <div><h3>Georgia Tech EcoCAR EV Challenge</h3><p class="role">Connected and Automated Vehicles subteam</p>
+          <p>Vehicle electrification and automation, with weekly team meetings and shop nights.</p></div>
+        </li>
+        <li>
+          <p class="when">May to Aug 2026</p>
+          <div><h3>Georgia AIM</h3><p class="role">Intern, Russell Innovation Center for Entrepreneurs, Atlanta</p>
+          <p>Set up, ran and maintained robotic arms, CNC equipment, 3D printers, a laser cutter and drones. Fixed faults on site during multi-stop deployments with no shop to fall back on.</p></div>
+        </li>
+        <li>
+          <p class="when">Feb 2024 to Sep 2026</p>
+          <div><h3>Rick Hendrick Chevrolet</h3><p class="role">Express technician, Duluth, Georgia</p>
+          <p>Diagnosed and serviced 15 to 20 vehicles a shift, using sensor and control-system data to find faults, and documented every inspection.</p></div>
+        </li>
+        <li>
+          <p class="when">June to July 2023</p>
+          <div><h3>Big Leap</h3><p class="role">Software engineer intern, Atlanta</p>
+          <p>Built and debugged reusable software components and front-end features with engineers and designers.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="about">
+        <img src="images/mahi.jpg" width="757" height="947" loading="lazy" alt="Mahi smiling in a garden, wearing glasses and a green fleece">
+        <div>
+          <p>I grew up in Atlanta. I started at Georgia Gwinnett College, earned a 3.90 GPA there, and transferred to Georgia Tech in January 2026.</p>
+          <p>Before I worked on electronics for a job, I worked on cars. Two and a half years of finding faults at a dealership is a big part of how I debug hardware.</p>
+          <p>I’ve also presented one of my projects to a group of engineers at Google, and their feedback changed how I design and document my work.</p>
+          <p>Away from the bench I’m usually hiking in the North Georgia mountains or at the gym.</p>
+          <dl>
+            <div><dt>Languages</dt><dd>C, C++, Python, JavaScript, TypeScript</dd></div>
+            <div><dt>Boards</dt><dd>ESP32, ESP32-S3, Arduino, Raspberry Pi</dd></div>
+            <div><dt>Interfaces</dt><dd>I2C, SPI, UART</dd></div>
+            <div><dt>Tools</dt><dd>Altium Designer, ESP-IDF, Fusion 360, Git</dd></div>
+            <div><dt>Bench</dt><dd>Soldering, oscilloscope, multimeter, 3D printing</dd></div>
+          </dl>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    <div class="container">
-      <p>Designed & Built by Mahi Rahman &middot; 2026</p>
-      <p class="footer-sub">Georgia Institute of Technology &middot; Electrical Engineering</p>
-    </div>
-  </footer>
-
-  <!-- ===== PROJECT MODAL ===== -->
-  <div class="project-modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
-    <div class="project-modal">
-      <button class="project-modal-close" id="projectModalClose" aria-label="Close project">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-      <img class="project-modal-hero" id="projectModalHero" src="" alt="">
-      <div class="project-modal-meta" id="projectModalMeta"></div>
-      <div class="project-modal-body" id="projectModalBody"></div>
-    </div>
-  </div>
-
-  <!-- ===== LIGHTBOX MODAL ===== -->
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <img src="" alt="Full size project image" id="lightboxImg">
-  </div>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="lede">Email is the best way to reach me: <a href="mailto:mrahman370@gatech.edu">mrahman370@gatech.edu</a></p>
+      <p class="links" id="resume">
+        <a href="Mahi_Rahman_Resume_.pdf">Résumé (PDF)</a>
+        <a href="https://www.linkedin.com/in/mahi-rahman1">LinkedIn</a>
+        <a href="https://github.com/mahioi">GitHub</a>
+      </p>
+    </section>
+  </main>
 
   <script src="script.js"></script>
 </body>
