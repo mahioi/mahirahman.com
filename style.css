@@ -79,7 +79,7 @@ article {
 #projects article:last-child { padding-bottom: 0; }
 article .when { margin: 6px 0 18px; }
 article figure img { width: 100%; }
-#soil-moisture img { aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+#soil-moisture img { aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 60%; }
 #chatgpt-terminal figure { max-width: 466px; }
 
 .wide { grid-template-columns: minmax(0, 1fr); }
@@ -120,6 +120,17 @@ th { width: 9.5em; padding-right: 20px; font-weight: 600; }
 output { font-variant-numeric: tabular-nums; }
 input[type="range"] { width: 100%; height: 36px; margin: 0; accent-color: var(--ink); cursor: pointer; }
 .demo .note { margin-top: 8px; }
+
+/* Logged drive chart */
+.drive { --line: light-dark(#1746b8, #7298f2); }
+.drive h4 { font-size: 0.94rem; font-weight: 400; color: var(--soft); margin-top: 14px; }
+.drive svg { width: 100%; height: 170px; cursor: crosshair; touch-action: pan-y; }
+.drive text { fill: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+.drive .grid { stroke: var(--rule); }
+.drive .trace { fill: none; stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.drive .cross { stroke: var(--ink); }
+.drive .dot { fill: var(--line); stroke: var(--bg); stroke-width: 2; }
+.readout { font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Experience */
 .jobs { list-style: none; padding: 0; margin-top: 28px; }

@@ -70,6 +70,29 @@
         </table>
       </article>
 
+      <article id="car-dashboard">
+        <div class="text">
+          <h3>Car dashboard on an ESP32</h3>
+          <p class="when">May 2026</p>
+          <p>A touchscreen that shows what my Sienna’s engine is doing. An ESP32 connects over Bluetooth to a cheap OBD2 reader plugged into the car, and it runs on its own without a laptop.</p>
+          <p>It has five screens: live readings, performance, fuel economy, engine health and battery. It can read and clear fault codes, and the onboard LED works as a shift light. Fuel economy comes from the car’s fuel rate when it reports one, and is estimated from airflow when it doesn’t.</p>
+          <p>Bluetooth replies are slow, so one processor core handles the car and the other handles the screen and touch. The screen redraws only the parts that changed. When touch didn’t work, I wrote a separate test sketch, found the axes were reversed, and calibrated from there.</p>
+          <dl>
+            <div><dt>Hardware</dt><dd>ESP32, 2.8″ ILI9341 touchscreen, ELM327 reader, perfboard</dd></div>
+            <div><dt>Firmware</dt><dd>C++, FreeRTOS tasks on two cores</dd></div>
+            <div><dt>Logging</dt><dd>Python and Flask, over USB serial</dd></div>
+          </dl>
+        </div>
+        <figure class="drive" id="drive">
+          <p class="readout" id="driveOut" aria-live="polite">A 19-minute drive it logged</p>
+          <h4>Speed, mph</h4>
+          <svg id="speedPlot" tabindex="0" role="img" aria-label="Line chart of speed during a 19-minute drive, with several stops and a peak just over 60 mph. Use the left and right arrow keys to read values."></svg>
+          <h4>Engine speed, rpm</h4>
+          <svg id="rpmPlot" role="img" aria-label="Line chart of engine speed over the same drive"></svg>
+          <figcaption>Real data from May 3, 2026, averaged every 4 seconds from about 4,100 samples. <a href="data/drive.csv">Get the data (CSV)</a></figcaption>
+        </figure>
+      </article>
+
       <article id="lane-change">
         <div class="text">
           <h3>Lane-change safety classifier</h3>
@@ -132,12 +155,13 @@
         <div class="text">
           <h3>Soil moisture monitor</h3>
           <p class="when">Fall 2024</p>
-          <p>A microcontroller reads a capacitive soil sensor, converts the raw reading to a moisture percentage, and raises an alert when it crosses a limit you set. Readings are logged over serial.</p>
-          <p>I chose a capacitive sensor over a resistive one because it corrodes less in the ground. The calibration constants come from my own test measurements, and I compared the results against a commercial moisture meter.</p>
+          <p>An Arduino Uno reads a capacitive soil sensor and shows the reading on a small LCD with a plain status: dry, moist or good. Red, yellow and green LEDs show the same thing at a glance, and every reading is logged over serial.</p>
+          <p>I chose a capacitive sensor over a resistive one because it corrodes less in the ground. The limits come from my own calibration measurements, and I compared the results against a commercial moisture meter.</p>
           <p>I designed the enclosure in Fusion 360 and 3D-printed it, going through several versions to get the wall thickness, cable routing and vents right while leaving the probe exposed.</p>
+          <p><a href="https://github.com/mahioi/Soil-Moisture-Monitor">Code and wiring on GitHub</a></p>
         </div>
         <figure>
-          <img src="images/soil-moisture.jpg" width="1200" height="1927" loading="lazy" alt="A breadboard with a blue character LCD and a lit red LED, wired to a capacitive soil moisture sensor">
+          <img src="images/soil-moisture.jpg" width="1200" height="1927" loading="lazy" alt="An Arduino Uno and breadboard with a blue character LCD and a lit red LED, wired to a capacitive soil moisture sensor">
           <figcaption>The circuit on a breadboard. The soil sensor is at the bottom right.</figcaption>
         </figure>
       </article>
